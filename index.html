@@ -26,6 +26,7 @@ input{font:inherit;color:var(--ink)}
 .mb{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .mb b{flex:1;font-size:17px}
 .ic{width:34px;height:34px;border-radius:17px;background:var(--chip);display:grid;place-items:center;font-size:16px}
+.ic.on{background:var(--navy);color:#fff}
 .tdy{padding:6px 12px;border-radius:16px;background:var(--chip);font-size:13px}
 .card{background:var(--card);border-radius:22px;padding:14px;box-shadow:0 2px 10px #2d374610}
 .wk{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:12px;color:var(--sub);margin-bottom:6px}
@@ -95,9 +96,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let M;try{M=JSON.parse(localStorage.getItem('mylio')||'null')}catch(e){}
 if(!M||!Array.isArray(M.it))M={it:[],me:null,invN:1,nt:{}};
 M.nt=M.nt||{};
-const save=()=>{try{localStorage.setItem('mylio',JSON.stringify(M))}catch(e){}};
+const save=()=>{try{localStorage.setItem('mylio',JSON.stringify(M))}catch(e){}lnSoon()};
 
-const K={b:['حجز تصوير','📷'],l:['محاضرة','🎓'],x:['امتحان','📝'],a:['موعد','📌'],t:['مهمة','✓']};
+const K={b:['حجز تصوير','📷'],l:['محاضرة','🎓'],x:['امتحان','📝'],a:['موعد','📌'],t:['مهمة','✓'],j:['قسط جمعية','💰']};
 const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const DN=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
 const p2=n=>String(n).padStart(2,'0');
@@ -113,7 +114,7 @@ const dLab=s=>{const d=pd(s);return DN[wd(d)]+' '+d.getDate()+' '+MN[d.getMonth(
 /* items on a given day (weekly repeat for lectures etc.) */
 function on(s){
   const d=pd(s);
-  return M.it.filter(x=>x.d&&(x.d===s||(x.w&&s>x.d&&(!x.u||s<=x.u)&&wd(pd(x.d))===wd(d))))
+  return M.it.filter(x=>x.d&&(x.d===s||(x.w&&s>x.d&&(!x.u||s<=x.u)&&wd(pd(x.d))===wd(d)))).concat(jamIt().filter(x=>x.d===s))
     .sort((a,b)=>(a.s?mins(a.s):-1)-(b.s?mins(b.s):-1));
 }
 /* clash: timed items on the same day that overlap */
@@ -127,7 +128,7 @@ S.cur.setDate(1);
 
 function render(){
   const today=ds(new Date());
-  let h=`<div class="top"><div class="logo">Mylio</div><div class="seg"><button data-a="vm" class="${S.v==='m'?'on':''}">شهر</button><button data-a="vw" class="${S.v==='w'?'on':''}">أسبوع</button></div></div>`;
+  let h=`<div class="top"><div style="display:flex;align-items:center;gap:8px"><div class="logo">Mylio</div><button class="ic ${M.ln?'on':''}" data-a="lnk" aria-label="Finora" style="width:30px;height:30px;font-size:14px">🔗</button></div><div class="seg"><button data-a="vm" class="${S.v==='m'?'on':''}">شهر</button><button data-a="vw" class="${S.v==='w'?'on':''}">أسبوع</button></div></div>`;
   if(window.Notification&&Notification.permission==='default'&&M.it.some(x=>x.r))h+=`<div class="nb"><span>فعّل الإشعارات باش توصلك التنبيهات</span><button data-a="perm">فعّل</button></div>`;
   if(S.v==='m'){
     const y=S.cur.getFullYear(),m=S.cur.getMonth(),f=new Date(y,m,1),st=add(f,-wd(f));
@@ -161,7 +162,7 @@ function dayList(s){
 function form(){
   const f=S.f,k=f.k,tim=k!=='t';
   const c=f.d&&tim&&f.s?clashes(f.d,f,f.id):[];
-  let h=`<div class="bk" data-a="x"><div class="sh"><h3>${f.id?'تعديل':'إضافة'}</h3><div class="chs">${Object.keys(K).map(q=>`<button class="ch ${q===k?'on':''}" data-k="${q}">${K[q][1]} ${K[q][0]}</button>`).join('')}</div>`;
+  let h=`<div class="bk" data-a="x"><div class="sh"><h3>${f.id?'تعديل':'إضافة'}</h3><div class="chs">${Object.keys(K).filter(q=>q!=='j').map(q=>`<button class="ch ${q===k?'on':''}" data-k="${q}">${K[q][1]} ${K[q][0]}</button>`).join('')}</div>`;
   const inp=(id,lab,v,t='text',x='')=>`<label class="lb" for="${id}">${lab}</label><input id="${id}" class="in" type="${t}" value="${esc(v||'')}" ${x}>`;
   h+=inp('fti',{b:'اسم الزبون',l:'المادة',x:'المادة',a:'الموعد',t:'المهمة'}[k],f.ti);
   h+=inp('fd',k==='t'?'اليوم (لو تبي تخليها بدون يوم امسحه)':(k==='l'?'أول محاضرة':'التاريخ'),f.d,'date');
@@ -183,7 +184,8 @@ function newF(k,d){S.f={k:k||'a',ti:'',d:d===undefined?S.sel:d,s:'',e:'',pl:'',r
 
 /* ---------- details sheet ---------- */
 function det(id,s){
-  const x=M.it.find(y=>y.id===id);if(!x)return;S.det={id,s};
+  const x=M.it.find(y=>y.id===id)||jamIt().find(y=>y.id===id);if(!x)return;S.det={id,s};
+  if(x.k==='j'){$('ly').innerHTML=`<div class="bk" data-a="x"><div class="sh"><h3>💰 ${esc(x.ti)}</h3><div class="kv"><div><span>اليوم</span><b>${dLab(x.d)}</b></div><div><span>القسط</span><b>${esc(x.pl)}</b></div><div><span>القسط رقم</span><b>${x.no}</b></div></div><div style="color:var(--sub);font-size:13px;margin:10px 2px 0">لما تسجله مدفوع فى Finora يختفي من هني</div><button class="gh" data-a="x">تمام</button></div></div>`;return}
   const c=s?clashes(s,x):[];
   const kv=[['النوع',K[x.k][0]],['اليوم',x.w?'كل '+DN[wd(pd(x.d))]+(x.u?' لين '+dLab(x.u):''):(x.d?dLab(x.d):'بدون يوم')],['الوقت',x.s?t12(x.s)+(x.e?' – '+t12(x.e):''):''],[x.k==='l'||x.k==='x'?'القاعة':'المكان',x.pl],
     ...(x.k==='b'?[['التصوير',x.ty],['السعر',x.pr],['العربون',x.dp],['الباقي',x.pr?(+x.pr||0)-(+x.dp||0):'']]:[]),['التنبيه',x.r?(x.r==60?'قبل ساعة':'قبل يوم'):'']].filter(v=>v[1]!==''&&v[1]!=null);
@@ -203,6 +205,7 @@ function due(){
   return out;
 }
 function remind(){
+  jamRemind();
   const L=due();if(!L.length)return;
   L.forEach(([x,s,key,m])=>{M.nt[key]=1;
     const msg=m<120?'بعد '+m+' دقيقة: '+x.ti:(s===ds(new Date())?'اليوم ':'بكرة ')+x.ti+' الساعة '+t12(x.s);
@@ -212,6 +215,16 @@ function remind(){
   });
   const cut=ds(add(new Date(),-3));for(const k in M.nt)if(k.split('|')[1]<cut)delete M.nt[k];
   save();
+}
+function jamRemind(){
+  const t=ds(new Date()),tm=ds(add(new Date(),1));let n=0;
+  jamIt().forEach(x=>{if(x.d>tm)return;const key=x.id+'|'+t;if(M.nt[key])return;M.nt[key]=1;n=1;
+    const msg=x.d===tm?'بكرة '+x.ti+' ('+x.pl+')':(x.d===t?'اليوم ':'ما تسجلش بعد: ')+x.ti+' ('+x.pl+')';
+    toast('💰 '+msg);
+    if(window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker)
+      navigator.serviceWorker.ready.then(r=>r.showNotification('Mylio',{body:msg,tag:key,icon:'icon-192.png'})).catch(()=>{});
+  });
+  if(n)save();
 }
 function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}
 
@@ -258,9 +271,64 @@ async function invPdf(r,me){
 function invGo(x){
   const me=meGet();
   if(!me){$('ly').innerHTML=`<div class="bk" data-a="x"><div class="sh"><h3>بياناتك فى الفاتورة</h3><div class="sub" style="color:var(--sub);font-size:13px">مرة وحدة بس، تطلع تحت From</div><label class="lb" for="mn">الاسم</label><input id="mn" class="in"><label class="lb" for="mp">رقم التلفون</label><input id="mp" class="in" inputmode="tel"><label class="lb" for="me">الإيميل (اختياري)</label><input id="me" class="in" type="email"><button class="bt" data-a="mes">حفظ وطلع الفاتورة</button></div></div>`;return}
-  if(!x.inv){x.inv=M.invN||1;M.invN=x.inv+1;save()}
-  const r={no:x.inv,client:x.ti,at:Date.now(),items:[{t:x.ty||'صور',n:1,p:+x.pr||0}]};
+  const fn=M.lj&&M.lj.iv&&M.lj.iv[x.id];
+  if(!fn&&!x.inv){x.inv=M.invN||1;M.invN=x.inv+1;save()}
+  const r={no:fn||x.inv,client:x.ti,at:Date.now(),items:[{t:x.ty||'صور',n:1,p:+x.pr||0}]};
   invPdf(r,me).catch(e=>{if(e&&e.name!=='AbortError')toast('ما قدرتش نطلع الفاتورة')});
+}
+
+/* ---------- link with Finora: bookings go in as income + invoice, savings-circle dates come back ----------
+   Same server as Finora's sync, but its own two boxes and its own key (made from your Finora number + code, which are never kept) */
+const SBU='https://dlhczrivdhtkbbnctowj.supabase.co/rest/v1/rpc/',SBK='sb_publishable__PyWoqLgQFfBCI6tqk0Wxw_E3DFX0Ct';
+const rpc=(f,b)=>fetch(SBU+f,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>{if(!r.ok)throw 0;return r.status===204?null:r.json()});
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+const ub64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+const hx=u=>[...u].map(x=>x.toString(16).padStart(2,'0')).join('');
+const sha=async x=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x)));
+const lnKey=()=>crypto.subtle.importKey('raw',ub64(M.ln.k),'AES-GCM',false,['encrypt','decrypt']);
+async function lnMake(phone,pin){                 // same steps as Finora's sync key
+  const E=new TextEncoder(),ph=String(phone).replace(/\D/g,'').slice(-9),m=await crypto.subtle.importKey('raw',E.encode(ph+':'+pin),'PBKDF2',false,['deriveBits']),
+    d=x=>crypto.subtle.deriveBits({name:'PBKDF2',salt:E.encode(x),iterations:150000,hash:'SHA-256'},m,256).then(b=>new Uint8Array(b));
+  const id=hx(await d('finora-id')),k=b64(await d('finora-key')),r=await rpc('vget',{p_id:id});
+  if(!r||!r.length)return null;
+  return{b:hx(await sha(id+':mylio-b')),j:hx(await sha(id+':mylio-j')),k:b64(await sha(k+':mylio-k'))};
+}
+function lnDel(id){M.lnd=M.lnd||[];if(!M.lnd.includes(id))M.lnd.push(id)}
+function lnBody(){
+  const B=M.it.filter(x=>x.k==='b'&&(x.lt||0)>=(M.ln.at||0)),ids=new Set(M.it.filter(x=>x.k==='b').map(x=>x.id));
+  return JSON.stringify({bk:B.map(x=>({id:x.id,ti:x.ti,d:x.d,ty:x.ty,pr:x.pr})),del:(M.lnd||[]).filter(i=>!ids.has(i))});
+}
+let lnTm=null,lnBz=0;
+function lnSoon(){if(!M.ln)return;clearTimeout(lnTm);lnTm=setTimeout(lnPush,800)}
+async function lnPush(){
+  if(!M.ln||lnBz)return;const j=lnBody();if(j===M.lnp)return;lnBz=1;
+  try{const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await lnKey(),new TextEncoder().encode(j))),u=new Uint8Array(12+ct.length);u.set(iv);u.set(ct,12);
+    await rpc('vput',{p_id:M.ln.b,p_blob:b64(u),p_v:Date.now()});M.lnp=j;localStorage.setItem('mylio',JSON.stringify(M))}catch(e){}
+  lnBz=0;if(M.ln&&lnBody()!==M.lnp)lnSoon();
+}
+let lnL=0;
+async function lnPull(){
+  if(!M.ln||Date.now()-lnL<20000)return;lnL=Date.now();
+  try{const r=await rpc('vget',{p_id:M.ln.j});if(!r||!r.length)return;const b=ub64(r[0].blob),o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},await lnKey(),b.slice(12))));
+    if(JSON.stringify(o)!==JSON.stringify(M.lj)){M.lj=o;localStorage.setItem('mylio',JSON.stringify(M));if(!$('ly').innerHTML)render();remind()}}catch(e){}
+}
+/* unpaid circle installments: each one is due on the 25th of its month (same rule as Finora) */
+function jamIt(){
+  const out=[];((M.lj&&M.lj.jams)||[]).forEach((J,i)=>{if(!J.m||!J.s)return;const n=Math.max(1,Math.ceil(J.t/J.m)),[y,mo]=J.s.split('-').map(Number);
+    for(let k=Math.min(n,+J.p||0);k<n;k++){const d=new Date(y,mo-1+k,25);out.push({id:'j'+i+'_'+k,k:'j',ti:'قسط '+J.n,d:ds(d),pl:J.m+' د.ل',no:(k+1)+' من '+n})}});
+  return out;
+}
+function lnSheet(){
+  $('ly').innerHTML=M.ln?`<div class="bk" data-a="x"><div class="sh"><h3>🔗 مربوط مع Finora</h3><div class="kv"><div><span>حجوزات التصوير</span><b>تمشي لـ Finora</b></div><div><span>أقساط الجمعية</span><b>تجي من Finora</b></div></div><div style="color:var(--sub);font-size:13px;margin:10px 2px 0">كل حجز فيه سعر يتسجل فى Finora دخل مش مستلم مع فاتورته، لما تفتح Finora على التلفون.</div><button class="gh r" data-a="lnx">${S.del?'متأكد؟ اضغط مرة ثانية':'فك الربط'}</button><button class="gh" data-a="x">تمام</button></div></div>`
+  :`<div class="bk" data-a="x"><div class="sh"><h3>🔗 اربط مع Finora</h3><div style="color:var(--sub);font-size:13px">نفس الرقم والرمز السري متاع المزامنة فى Finora. ما يتحفظوش هني.</div><label class="lb" for="lnp">رقم التلفون</label><input id="lnp" class="in" inputmode="tel" autocomplete="off"><label class="lb" for="lnc">الرمز السري</label><input id="lnc" class="in" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="letter-spacing:8px"><div id="lne" style="color:var(--red);font-size:13px;min-height:18px;margin-top:8px"></div><button class="bt" data-a="lns">اربط</button><button class="gh" data-a="x">إلغاء</button></div></div>`;
+}
+async function lnGo(){
+  const p=$('lnp').value,c=$('lnc').value.trim(),e=$('lne'),b=document.querySelector('[data-a="lns"]');
+  if(p.replace(/\D/g,'').length<9){$('lnp').focus();return}if(!/^\d{4}$/.test(c)){$('lnc').focus();return}
+  b.disabled=true;b.textContent='لحظة...';e.textContent='';
+  let L=null,err='';try{L=await lnMake(p,c);if(!L)err='الرقم أو الرمز غلط، أو المزامنة مش مفعلة فى Finora'}catch(x){err='ما فيش نت، جرب مرة ثانية'}
+  if(!L){e.textContent=err;b.disabled=false;b.textContent='اربط';return}
+  L.at=Date.now();M.ln=L;M.lnp=null;save();lnL=0;lnPull();$('ly').innerHTML='';render();toast('🔗 تم الربط مع Finora');
 }
 
 /* ---------- events ---------- */
@@ -295,16 +363,20 @@ document.addEventListener('click',e=>{
     if(f.k==='t'){f.s='';f.e='';f.r=0;f.w=0}
     if(f.k!=='l'&&f.k!=='a')f.w=0;if(!f.w)f.u='';
     if(f.r&&!f.s)f.r=0;
-    if(f.id){const i=M.it.findIndex(y=>y.id===f.id);M.it[i]={...M.it[i],...f}}else{f.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);M.it.push(f)}
+    f.lt=Date.now();
+    if(f.id){const i=M.it.findIndex(y=>y.id===f.id);if(M.it[i].k==='b'&&f.k!=='b')lnDel(f.id);M.it[i]={...M.it[i],...f}}else{f.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);M.it.push(f)}
     save();S.f=null;$('ly').innerHTML='';if(f.d){S.sel=f.d;const d=pd(f.d);S.cur=new Date(d.getFullYear(),d.getMonth(),1)}render();
     if(f.r&&window.Notification&&Notification.permission==='default')Notification.requestPermission().then(render).catch(()=>{});
     return}
+  if(A==='lnk'){S.del=0;lnSheet();return}
+  if(A==='lns'){lnGo();return}
+  if(A==='lnx'){if(!S.del){S.del=1;lnSheet();return}S.del=0;delete M.ln;delete M.lj;save();$('ly').innerHTML='';render();return}
   const x=S.det&&M.it.find(y=>y.id===S.det.id);
   if(A==='opmv'){const y=M.it.find(z=>z.id===S.mv);if(y){S.f={...y};form()}return}
   if(!x)return;
   if(A==='done'){x.ok=x.ok?0:1;save();$('ly').innerHTML='';render();return}
   if(A==='ed'){S.f={...x};form();return}
-  if(A==='dl'){if(!S.del){S.del=1;det(x.id,S.det.s);return}M.it=M.it.filter(y=>y!==x);save();S.del=0;$('ly').innerHTML='';render();return}
+  if(A==='dl'){if(!S.del){S.del=1;det(x.id,S.det.s);return}if(x.k==='b')lnDel(x.id);M.it=M.it.filter(y=>y!==x);save();S.del=0;$('ly').innerHTML='';render();return}
   if(A==='ics'){dl((x.ti||'mylio').replace(/[\\/:*?"<>|]/g,'')+'.ics',ics(x),'text/calendar');return}
   if(A==='inv'){invGo(x);return}
   if(A==='mes'){const n=$('mn').value.trim(),p=$('mp').value.trim();if(!n){$('mn').focus();return}M.me={name:n,phone:p,email:$('me').value.trim()};save();det(x.id,S.det.s);invGo(x);return}
@@ -315,9 +387,9 @@ document.addEventListener('change',e=>{if(S.f&&['fd','fs','fe'].includes(e.targe
 let sy=null;document.addEventListener('touchstart',e=>{const s=e.target.closest('.sh');sy=s&&s.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
 document.addEventListener('touchend',e=>{if(sy!=null&&e.changedTouches[0].clientY-sy>90){$('ly').innerHTML='';S.f=null;S.det=null}sy=null},{passive:true});
 
-render();remind();
+render();remind();lnPush();lnPull();
 setInterval(remind,30000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();remind()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();remind();lnPush();lnPull()}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
