@@ -416,6 +416,22 @@ body.settled .mini{animation:none}
 .dsh{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#8a847a;margin:16px 2px 6px}
 .dsh em{font-style:normal;font-size:11px;background:#e9e5dd;color:#6d675d;border-radius:8px;padding:1px 7px;letter-spacing:0}
 .sh .tk3.pry{padding:8px 2px}
+/* social media time */
+.fcard .fh .sml2{font-size:13px;color:var(--sub);font-weight:600}
+.sm1{display:flex;align-items:baseline;gap:8px;padding:0 0 6px}.sm1 b{font-size:30px;font-weight:700;letter-spacing:-.5px}.sm1 span{color:var(--sub);font-size:13.5px}
+.smr{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.smr span{width:96px;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.smr i{flex:1;height:7px;border-radius:4px;background:var(--bg);overflow:hidden}.smr i u{display:block;height:100%;border-radius:4px;background:var(--dark)}
+.smr b{font-size:13.5px;min-width:54px;text-align:right}
+.smw{display:flex;gap:6px;align-items:flex-end;padding:14px 0 2px}.smw div{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px}
+.smw u{width:100%;max-width:22px;border-radius:6px;background:#ddd7cb}.smw .t u{background:var(--yel)}.smw small{font-size:10.5px;color:var(--sub)}
+.smn{font-size:12px;color:var(--sub);padding:6px 0 8px}
+.smi{display:flex;gap:8px}.smi .in{flex:1;min-width:0}.smi .bt{width:auto;margin:0;padding:0 18px}
+.smk{background:var(--bg);border-radius:14px;padding:8px 12px;margin-top:10px}
+.smk div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0}.smk b{font-size:15px}.smk span{font-size:13.5px;color:var(--sub)}
+.cpb{background:var(--card);border-radius:10px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--ink)}
+.smk .in{font-size:12px;padding:6px 8px;margin:0}
+.stp{padding-left:20px;margin:6px 0 12px;font-size:14px;line-height:1.55}.stp li{margin:5px 0}
 </style>
 </head>
 <body>
@@ -480,6 +496,7 @@ const PR={1:'High priority',2:'Normal',3:'Low'};
 function render(){
   $('app').innerHTML=S.tab==='m'?vMonth():S.tab==='f'?vFr():S.tab==='h'?vHab():S.tab==='s'?vSet():vToday();
   navSync();
+  if(S.tab==='d')smPull();
 }
 /* bottom bar like the design: home, habits, calendar, settings; the round + shows on home only */
 function navSync(){
@@ -559,6 +576,7 @@ function vToday(){
     return `<div class="tk3 ${x.ok?'dn':''}"><button class="rc ${x.ok?'on':''}" data-ck="${x.id}" aria-label="Done">${x.ok?IC.ok:''}</button><button class="tx" data-it="${x.id}" data-on=""><div>${esc(x.ti)}</div>${sub?`<small>${sub}</small>`:''}</button></div>`}).join('')
     ||`<div class="emp">No tasks yet. Add one with +</div>`;
   h+=`<div class="prl" id="pr">Prayers &amp; adhkar</div>`+PRY.map(([k,l])=>`<div class="tk3 pry ${po[k]?'dn':''}"><button class="rc ${po[k]?'on':''}" data-pr="${k}" aria-label="${l} done">${po[k]?IC.ok:''}</button><button class="tx" data-pr="${k}"><div>${l}</div></button></div>`).join('')+`</div>`;
+  h+=smCard();
   if(E.length)h+=`<div class="fcard a-up d3"><div class="fh"><b>Today’s Schedule</b></div>${E.map(x=>blk(x,t)).join('')}</div>`;
   const P=PJ();
   h+=`<div class="fcard a-up d3"><button class="fh" data-a="pjo"><b>Current Projects</b><span class="cn">${P.length||''}</span>${CHV(S.pjo)}</button>${S.pjo?`<div data-ob="p"><div class="pjs">${P.map(p=>`<button class="pj" data-pj="${p.id}"><b>${esc(p.ti)}</b>${pjPill(+p.p||0)}</button>`).join('')}<button class="pj e" data-a="pjnew"><b>+</b><small>New project</small></button></div><button class="lk3" data-tab="f">Team ›</button></div>`:''}</div>`;
@@ -895,6 +913,51 @@ async function lnGo(){
   L.at=Date.now();M.ln=L;M.lnp=null;save();lnL=0;lnPull();$('ly').innerHTML='';render();toast('🔗 Linked with Finora');
 }
 
+/* ---------- social media time: iPhone Shortcuts tell the server when an app opens and closes, Mylio adds up the minutes ---------- */
+const SMF='https://dlhczrivdhtkbbnctowj.supabase.co/functions/v1/smlog';
+const SMO=30,SMX=240;      // minutes: an open with no "closed" after it counts at most 30, any one session at most 4 hours
+function SM(){if(!M.sm){const A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789',r=crypto.getRandomValues(new Uint8Array(20));M.sm={id:[...r].map(v=>A[v%A.length]).join(''),ap:[]};save()}return M.sm}
+const smUrl=(a,e)=>SMF+'?d='+SM().id+'&a='+encodeURIComponent(a)+'&e='+e;
+const smK=a=>String(a).trim().toLowerCase();
+const smT=m=>{m=Math.round(m);return m>=60?Math.floor(m/60)+'h'+(m%60?' '+m%60+'m':''):m+'m'};
+/* events, oldest first → {day:{app:minutes}}; a session goes to the day it started */
+function smSum(ev,now){
+  const op={},o={},put=(a,t0,t1)=>{const m=Math.min((t1-t0)/6e4,SMX);if(m<=0)return;const d=ds(new Date(t0)),D=o[d]||(o[d]={});D[a]=(D[a]||0)+m};
+  ev.forEach(x=>{const a=smK(x.a),t=Date.parse(x.at);if(isNaN(t))return;
+    if(x.e==='o'){if(op[a]!=null)put(a,op[a],Math.min(t,op[a]+SMO*6e4));op[a]=t}
+    else if(op[a]!=null){put(a,op[a],t);op[a]=null}});
+  for(const a in op)if(op[a]!=null)put(a,op[a],Math.min(now,op[a]+SMO*6e4));
+  return o;
+}
+let smL=0,smB=0;
+async function smPull(f){
+  if(!M.sm||!M.sm.ap.length||smB||(!f&&Date.now()-smL<60000))return;smB=1;smL=Date.now();
+  const st=add(new Date(),-7);st.setHours(0,0,0,0);
+  try{const s=smSum(await rpc('sm_get',{p_d:M.sm.id,p_from:st.toISOString()})||[],Date.now());
+    if(JSON.stringify(s)!==JSON.stringify(M.sm.s||{})){M.sm.s=s;localStorage.setItem('mylio',JSON.stringify(M));if(!$('ly').innerHTML&&S.tab==='d')render()}}catch(e){}
+  smB=0;
+}
+function smCard(){
+  const m=M.sm;
+  if(!m||!m.ap.length)return `<div class="fcard a-up d3" id="sm"><div class="fh"><b>Social media</b></div><div class="emp" style="padding:2px 0 12px;text-align:left">See how long you spend on Instagram, TikTok and other apps each day.</div><button class="bt" data-a="sms" style="margin:0 0 10px">Set up</button></div>`;
+  const n=new Date(),t=ds(n),s=m.s||{},T=s[t]||{},L=m.ap.map(a=>[a,T[smK(a)]||0]).sort((x,y)=>y[1]-x[1]),tot=L.reduce((q,x)=>q+x[1],0),mx=Math.max(1,...L.map(x=>x[1]));
+  const W=[];for(let i=6;i>=0;i--){const d=ds(add(n,-i)),D=s[d]||{};W.push([d,m.ap.reduce((q,a)=>q+(D[smK(a)]||0),0)])}
+  const wm=Math.max(1,...W.map(x=>x[1]));
+  let h=`<div class="fcard a-up d3" id="sm"><div class="fh"><b>Social media</b><button class="sml2" data-a="sms">Setup</button></div><div class="sm1"><b>${smT(tot)}</b><span>today</span></div>`;
+  h+=L.map(([a,v])=>`<div class="smr"><span>${esc(a)}</span><i><u style="width:${Math.round(v/mx*100)}%"></u></i><b>${smT(v)}</b></div>`).join('');
+  h+=`<div class="smw">${W.map(([d,v])=>`<div class="${d===t?'t':''}"><u style="height:${Math.max(4,Math.round(v/wm*48))}px"></u><small>${DN[wd(pd(d))][0]}</small></div>`).join('')}</div>`;
+  return h+`<div class="smn">Last 7 days: ${smT(W.reduce((q,x)=>q+x[1],0))} · close to Screen Time, not exact</div></div>`;
+}
+function smSheet(){
+  const m=SM();
+  let h=`<div class="bk" data-a="x"><div class="sh"><h3>Social media time</h3><div class="note">iPhone doesn’t share Screen Time with apps. Instead, Shortcuts tells Mylio each time an app opens and closes, and Mylio adds up the minutes.</div>`;
+  h+=`<label class="lb" for="sma">Add an app</label><div class="smi"><input id="sma" class="in" placeholder="Instagram" maxlength="30" autocomplete="off"><button class="bt" data-a="smadd">Add</button></div>`;
+  h+=m.ap.map((a,i)=>`<div class="smk"><div><b>${esc(a)}</b><button class="xb ${S.smx===i?'r':''}" data-smx="${i}">${S.smx===i?'Sure?':'✕'}</button></div><div><span>When opened</span><button class="cpb" data-smc="${i}o">Copy link</button></div><div><span>When closed</span><button class="cpb" data-smc="${i}c">Copy link</button></div></div>`).join('');
+  if(m.ap.length)h+=`<div class="lb" style="margin-top:14px">For each app, make 2 automations in Shortcuts</div><ol class="stp"><li>Open <b>Shortcuts</b>, then <b>Automation</b>, then <b>+</b>, then <b>App</b>.</li><li>Choose the app and tick <b>Is Opened</b> only. Pick <b>Run Immediately</b> and turn off <b>Notify When Run</b>. Tap <b>Next</b>.</li><li>Tap <b>New Blank Automation</b>, add the action <b>Get Contents of URL</b> and paste the “When opened” link. Tap <b>Done</b>.</li><li>Do the same again with <b>Is Closed</b> and the “When closed” link.</li></ol>`;
+  $('ly').innerHTML=h+`<button class="gh" data-a="x">Close</button></div></div>`;
+}
+function smAdd(){const e=$('sma'),v=e.value.trim().slice(0,30),m=SM();if(!v){e.focus();return}
+  if(!m.ap.some(a=>smK(a)===smK(v))){m.ap.push(v);save()}S.smx=null;smSheet();smPull(1)}
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
   const t=e.target;
@@ -918,6 +981,9 @@ document.addEventListener('click',e=>{
   const put=t.closest('[data-put]');if(put){const x=M.it.find(y=>y.id===S.mv);if(x){x.d=put.dataset.put;save()}$('ly').innerHTML='';render();return}
   const pr=t.closest('[data-pr]');if(pr){prTick(pr.dataset.pr,pr.dataset.prd||ds(new Date()));save();refresh();return}
   const go=t.closest('[data-go]');if(go){const e=$(go.dataset.go);if(e){e.scrollIntoView({behavior:'smooth',block:'start'});e.classList.remove('fl');void e.offsetWidth;e.classList.add('fl')}return}
+  const sc=t.closest('[data-smc]');if(sc){const a=SM().ap[+sc.dataset.smc.slice(0,-1)];if(a==null)return;const u=smUrl(a,sc.dataset.smc.slice(-1));
+    (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link copied')).catch(()=>{const i=document.createElement('input');i.className='in';i.readOnly=true;i.value=u;sc.replaceWith(i);i.focus();i.select()});return}
+  const sx=t.closest('[data-smx]');if(sx){const i=+sx.dataset.smx;if(S.smx!==i){S.smx=i;smSheet();return}S.smx=null;SM().ap.splice(i,1);save();smSheet();render();return}
   const it=t.closest('[data-it]');if(it){S.del=0;det(it.dataset.it,it.dataset.on);return}
   const nw=t.closest('[data-new]');if(nw){newF('t',nw.dataset.new);return}
   if(S.f){
@@ -932,6 +998,8 @@ document.addEventListener('click',e=>{
   if(A==='qa'){if(S.tab==='h'){hSheet('');setTimeout(()=>$('hti')&&$('hti').focus(),50)}else newF('t',ds(new Date()));return}
   if(A==='pjo'){tglO('p','pjo');return}
   if(A==='bell'){bellSheet();return}
+  if(A==='sms'){S.smx=null;smSheet();return}
+  if(A==='smadd'){smAdd();return}
   if(A==='pjnew'){pjSheet('');setTimeout(()=>$('pti')&&$('pti').focus(),50);return}
   if(A==='pjsv'){const ti=$('pti').value.trim();if(!ti){$('pti').focus();return}const P=PJ(),x=S.pjE&&P.find(p=>p.id===S.pjE);if(x){x.ti=ti;x.p=S.pjP}else P.push({id:uid(),ti,p:S.pjP});save();$('ly').innerHTML='';render();return}
   if(A==='pjdl'){if(!S.del){S.del=1;a.textContent='Sure? Tap again';return}M.pj=PJ().filter(p=>p.id!==S.pjE);S.del=0;save();$('ly').innerHTML='';render();return}
@@ -989,6 +1057,7 @@ document.addEventListener('click',e=>{
   if(A==='inv'){invGo(x);return}
   if(A==='mes'){const n=$('mn').value.trim(),p=$('mp').value.trim();if(!n){$('mn').focus();return}M.me={name:n,phone:p,email:$('me').value.trim()};save();det(x.id,S.det.s);invGo(x);return}
 });
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='sma'){e.preventDefault();smAdd()}});
 /* live clash warning while typing the time */
 document.addEventListener('change',e=>{if(S.f&&['fd','fs','fe'].includes(e.target.id)){readF();form()}});
 /* swipe down to close a sheet */
