@@ -388,6 +388,34 @@ body.settled .mini{animation:none}
 .bt{border-radius:16px;background:var(--dark)}
 .in{border:1px solid var(--line)}
 .toast{background:var(--dark);border-radius:16px}
+
+/* calendar like his Pocket Cal picture, in Mylio's colors */
+.pct{display:flex;justify-content:flex-end;gap:8px;margin:6px 0 0}
+.pcb{display:flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:9px;background:var(--card);border:1px solid #e3ddd1;font-size:13px;font-weight:600;color:var(--ink);box-shadow:0 1px 2px #0000000a}
+.pcb svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pcb svg.fi{fill:currentColor;stroke:none}
+.pcb.r{width:32px;padding:0;justify-content:center}.pcb.r svg{width:16px;height:16px}
+.pcm{display:block;margin:18px auto 20px;font-size:34px;font-weight:800;letter-spacing:-.8px;color:var(--ink)}.pcm span{font-size:18px;font-weight:600;color:var(--sub)}
+.pcw{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:10.5px;font-weight:500;letter-spacing:.4px;color:#8a847a;margin-bottom:10px}
+.pcg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px 5px;touch-action:pan-y}
+.pcd{height:60px;min-width:0;border-radius:10px;border:1px solid #ebe6dc;background:var(--card);padding:5px 4px 3px 6px;display:flex;flex-direction:column;align-items:stretch;gap:1px;overflow:hidden;text-align:left}
+.pcd b{font-size:13px;font-weight:700;line-height:16px;color:var(--ink);align-self:flex-start;margin-bottom:2px}
+.pcd i{font-style:normal;font-size:6.5px;line-height:1.35;color:#5d5850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;unicode-bidi:plaintext;text-align:left}
+.pcd i:before{content:"";display:inline-block;width:3px;height:4px;background:currentColor;margin-inline-end:2px;vertical-align:middle}
+.pcd i.dn{text-decoration:line-through;color:#9a948a}
+.pcd.f{background:#e7e3db;border:1.5px solid #8d877c}
+.pcd.f.a{background:#dedad1;border:2px solid var(--dark)}
+.pcd.o{background:none;border-color:transparent}.pcd.o b{color:#c3bcb0;font-weight:500}
+.pcd.o.f{background:#f1eee7;border:1px solid #ddd7cb}.pcd.o.f b,.pcd.o i{color:#c3bcb0}
+.pcd.t b{background:var(--dark);color:#fff;border-radius:7px;padding:0 5px}
+.pcc{display:flex;flex-wrap:wrap;gap:8px 6px;margin:18px 0 6px}
+.pcc button{display:flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:16px;border:1px solid transparent;font-size:13px;color:#7a746a}
+.pcc button em{font-style:normal;font-size:11px;font-weight:600;background:#e9e5dd;color:#6d675d;border-radius:8px;padding:1px 6px}
+.pcc button.on{border-color:#8d877c;background:var(--card);color:var(--ink);font-weight:600}
+.pcc button.on:before{content:"";width:6px;height:6px;border-radius:3px;background:var(--ink)}
+.pcc button.on em{background:#dcd7cd;color:var(--ink)}
+.dsh{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#8a847a;margin:16px 2px 6px}
+.dsh em{font-style:normal;font-size:11px;background:#e9e5dd;color:#6d675d;border-radius:8px;padding:1px 7px;letter-spacing:0}
+.sh .tk3.pry{padding:8px 2px}
 </style>
 </head>
 <body>
@@ -442,6 +470,8 @@ const IC={
   bk:'<svg viewBox="0 0 24 24"><path d="M15 5.5L8.5 12l6.5 6.5"/></svg>',
   ar:'<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   us:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',
+  gd:'<svg viewBox="0 0 24 24" class="fi"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><rect x="16" y="9.5" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/></svg>',
+  wl:'<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
   rf:'<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.7-3.5M4 4v4h4M4 13a8 8 0 0 0 14.7 3.5M20 20v-4h-4"/></svg>',
   cl:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'};
 const TY={'صور':'Photo','فيديو':'Video'};
@@ -590,19 +620,20 @@ function rRun(){
 const CG={d:'Daily Life',h:'Home',w:'Work & Projects'},cgOf=x=>CG[x.cg]?x.cg:'d';
 function vMonth(){
   const today=ds(new Date()),y=S.cur.getFullYear(),m=S.cur.getMonth();
-  let h=backB()+`<h1 class="t2">Calendar</h1><div class="mh2"><button class="mo2" data-a="mpk">${MN[m]} ${y}<span>▾</span></button><div class="sg2"><button class="on" data-a="${S.v==='m'?'vw':'vm'}">${S.v==='m'?'Grid':'Week'}</button><button data-a="today" aria-label="Today">${IC.rf}</button></div></div>`;
+  let h=backB()+`<div class="pct"><button class="pcb" data-a="${S.v==='m'?'vw':'vm'}">${S.v==='m'?IC.gd+'Grid':IC.wl+'Week'}</button><button class="pcb r" data-a="today" aria-label="Today">${IC.rf}</button></div>`;
+  h+=`<button class="pcm" data-a="mpk">${MN[m]}${y!==new Date().getFullYear()?' <span>'+y+'</span>':''}</button>`;
   if(S.v==='m'){
     const f=new Date(y,m,1),st=add(f,-wd(f));
-    h+=`<div class="wk">${['SUN','MON','TUE','WED','THU','FRI','SAT'].map(n=>`<span>${n}</span>`).join('')}</div><div class="mg">`;
+    h+=`<div class="pcw">${['SUN','MON','TUE','WED','THU','FRI','SAT'].map(n=>`<span>${n}</span>`).join('')}</div><div class="pcg">`;
     for(let i=0;i<42;i++){
-      const d=add(st,i),s=ds(d);if(i>=35&&d.getMonth()!==m)break;
-      const L=d.getMonth()===m?on(s).filter(cfOk):[],w=L.some(x=>clashes(s,x).length);
-      h+=`<button class="mc ${d.getMonth()!==m?'o':''} ${s===today?'t':''} ${L.length?'f':''} ${w?'w':''}" data-d="${s}"><b>${d.getDate()}</b>${L.slice(0,3).map(x=>`<i class="${x.ok?'dn':''}">${esc(x.ti)}</i>`).join('')}${L.length>3?`<i class="mr">+${L.length-3}</i>`:''}</button>`;
+      const d=add(st,i),s=ds(d),om=d.getMonth()!==m;if(i>=35&&om)break;
+      const L=on(s).filter(cfOk),T=L.filter(x=>x.k==='t'),all=L.length&&T.length===L.length&&T.every(x=>x.ok);
+      h+=`<button class="pcd ${om?'o':''} ${s===today?'t':''} ${L.length?(all?'f a':'f'):''}" data-d="${s}"><b>${d.getDate()}</b>${L.slice(0,3).map(x=>`<i class="${x.ok?'dn':''}">${esc(x.ti)}</i>`).join('')}</button>`;
     }
     h+=`</div>`;
     const C={a:0,d:0,h:0,w:0,o:0};
     for(let d=new Date(y,m,1);d.getMonth()===m;d=add(d,1))on(ds(d)).forEach(x=>{C.a++;C[x.k==='t'?cgOf(x):'o']++});
-    h+=`<div class="fc">${[['a','All'],['d',CG.d],['h',CG.h],['w',CG.w],['o','Events']].filter(([k])=>k!=='o'||C.o).map(([k,l])=>`<button class="${(S.cf||'a')===k?'on':''}" data-cf="${k}">${k==='a'?'':'<i></i>'}${l} (${C[k]})</button>`).join('')}</div>`;
+    h+=`<div class="pcc">${[['a','All'],['d',CG.d],['h',CG.h],['w',CG.w],['o','Events']].filter(([k])=>k!=='o'||C.o).map(([k,l])=>`<button class="${(S.cf||'a')===k?'on':''}" data-cf="${k}">${l}<em>${C[k]}</em></button>`).join('')}</div>`;
     return h;
   }
   const base=pd(S.sel),st=add(base,-wd(base)),en=add(st,6);
@@ -628,7 +659,16 @@ function blk(x,s){
   const sub=c.length?`<span class="cl">⚠️ Clashes with ${esc(c[0].ti)}</span>`:esc([x.pl,x.k==='b'&&x.dp?'Deposit '+x.dp:'',x.k==='t'&&x.pi==1?PR[1]:''].filter(Boolean).join(' · '));
   return `<button class="blk ${x.ok?'dn':''} ${c.length?'c':''}" data-it="${x.id}" data-on="${s||''}">${x.k==='t'?`<span class="cb ${x.ok?'on':''}" data-ck="${x.id}">${x.ok?IC.ok:''}</span>`:''}<span class="tx"><div>${esc(x.ti)}</div>${tm?`<small class="mo">${tm}</small>`:''}${sub?`<small>${sub}</small>`:''}</span><span class="kd">${K[x.k][1]}</span></button>`;
 }
-function dayRows(s){return on(s).map(x=>blk(x,s)).join('')||'<div class="emp">Nothing on this day</div>'}
+function dayRows(s){
+  const L=on(s),T=L.filter(x=>x.k==='t'),E=L.filter(x=>x.k!=='t'),P=s<=ds(new Date())?PRY.map(([k,n])=>({k,n,ok:!!prD(s)[k]})):[];
+  const pr=x=>`<div class="tk3 pry ${x.ok?'dn':''}"><button class="rc ${x.ok?'on':''}" data-pr="${x.k}" data-prd="${s}" aria-label="${x.n} done">${x.ok?IC.ok:''}</button><button class="tx" data-pr="${x.k}" data-prd="${s}"><div>${x.n}</div></button></div>`;
+  const nd=T.filter(x=>!x.ok),dn=T.filter(x=>x.ok),pn=P.filter(x=>!x.ok),pd2=P.filter(x=>x.ok);
+  if(!L.length&&!P.length)return '<div class="emp">Nothing on this day</div>';
+  let h=`<div class="dsh">Not done yet<em>${nd.length+pn.length}</em></div>`+(nd.map(x=>blk(x,s)).join('')+pn.map(pr).join('')||'<div class="emp">All done</div>');
+  h+=`<div class="dsh">Done<em>${dn.length+pd2.length}</em></div>`+(dn.map(x=>blk(x,s)).join('')+pd2.map(pr).join('')||'<div class="emp">Nothing done yet</div>');
+  if(E.length)h+=`<div class="dsh">Events<em>${E.length}</em></div>`+E.map(x=>blk(x,s)).join('');
+  return h;
+}
 function daySheet(s){
   S.day=s;S.sel=s;
   $('ly').innerHTML=`<div class="bk" data-a="x"><div class="sh"><div class="shh"><h3>${dLab(s)}</h3><button class="pls" data-new="${s}" aria-label="Add on this day">+</button></div>${dayRows(s)}</div></div>`;
@@ -876,7 +916,7 @@ document.addEventListener('click',e=>{
   const mv=t.closest('[data-mv]');if(mv){S.mv=mv.dataset.mv;const st=add(pd(S.sel),-wd(pd(S.sel)));
     $('ly').innerHTML=`<div class="bk" data-a="x"><div class="sh"><h3>Which day?</h3><div class="chs">${[0,1,2,3,4,5,6].map(i=>{const d=add(st,i);return `<button class="ch" data-put="${ds(d)}">${DN[i].slice(0,3)} ${d.getDate()}</button>`}).join('')}</div><button class="gh" data-a="opmv">Edit task</button></div></div>`;return}
   const put=t.closest('[data-put]');if(put){const x=M.it.find(y=>y.id===S.mv);if(x){x.d=put.dataset.put;save()}$('ly').innerHTML='';render();return}
-  const pr=t.closest('[data-pr]');if(pr){prTick(pr.dataset.pr,ds(new Date()));save();render();return}
+  const pr=t.closest('[data-pr]');if(pr){prTick(pr.dataset.pr,pr.dataset.prd||ds(new Date()));save();refresh();return}
   const go=t.closest('[data-go]');if(go){const e=$(go.dataset.go);if(e){e.scrollIntoView({behavior:'smooth',block:'start'});e.classList.remove('fl');void e.offsetWidth;e.classList.add('fl')}return}
   const it=t.closest('[data-it]');if(it){S.del=0;det(it.dataset.it,it.dataset.on);return}
   const nw=t.closest('[data-new]');if(nw){newF('t',nw.dataset.new);return}
@@ -952,6 +992,9 @@ document.addEventListener('click',e=>{
 /* live clash warning while typing the time */
 document.addEventListener('change',e=>{if(S.f&&['fd','fs','fe'].includes(e.target.id)){readF();form()}});
 /* swipe down to close a sheet */
+/* swipe left/right on the month grid to change month */
+let cx=null;document.addEventListener('touchstart',e=>{cx=e.target.closest('.pcg')?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+document.addEventListener('touchend',e=>{if(!cx)return;const t=e.changedTouches[0],dx=t.clientX-cx[0],dy=t.clientY-cx[1];cx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){S.cur=new Date(S.cur.getFullYear(),S.cur.getMonth()+(dx<0?1:-1),1);render()}},{passive:true});
 let sy=null;document.addEventListener('touchstart',e=>{const s=e.target.closest('.sh');sy=s&&s.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
 document.addEventListener('touchend',e=>{if(sy!=null&&e.changedTouches[0].clientY-sy>90)shut();sy=null},{passive:true});
 
