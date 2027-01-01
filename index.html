@@ -426,6 +426,7 @@ body.settled .mini{animation:none}
 .smw{display:flex;gap:6px;align-items:flex-end;padding:14px 0 2px}.smw div{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px}
 .smw u{width:100%;max-width:22px;border-radius:6px;background:#ddd7cb}.smw .t u{background:var(--yel)}.smw small{font-size:10.5px;color:var(--sub)}
 .smn{font-size:12px;color:var(--sub);padding:6px 0 8px}
+.fb2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:2px 0 4px}.fb2 small{display:block;color:var(--sub);font-size:12.5px}.fb2 b{font-size:26px;font-weight:700;letter-spacing:-.5px}
 .smi{display:flex;gap:8px}.smi .in{flex:1;min-width:0}.smi .bt{width:auto;margin:0;padding:0 18px}
 .smk{background:var(--bg);border-radius:14px;padding:8px 12px;margin-top:10px}
 .smk div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0}.smk b{font-size:15px}.smk span{font-size:13.5px;color:var(--sub)}
@@ -504,7 +505,7 @@ const PR={1:'High priority',2:'Normal',3:'Low'};
 function render(){
   $('app').innerHTML=S.tab==='m'?vMonth():S.tab==='f'?vFr():S.tab==='h'?vHab():S.tab==='s'?vSet():vToday();
   navSync();
-  if(S.tab==='d')smPull();
+  if(S.tab==='d'){smPull();fbPull()}
 }
 /* bottom bar like the design: home, habits, calendar, settings; the round + shows on home only */
 function navSync(){
@@ -584,7 +585,7 @@ function vToday(){
     return `<div class="tk3 ${x.ok?'dn':''}"><button class="rc ${x.ok?'on':''}" data-ck="${x.id}" data-cd="${t}" aria-label="Done">${x.ok?IC.ok:''}</button><button class="tx" data-it="${x.id}" data-on=""><div>${esc(x.ti)}</div>${sub?`<small>${sub}</small>`:''}</button></div>`}).join('')
     ||`<div class="emp">No tasks yet. Add one with +</div>`;
   h+=`<div class="prl" id="pr">Prayers &amp; adhkar</div>`+PRY.map(([k,l])=>`<div class="tk3 pry ${po[k]?'dn':''}"><button class="rc ${po[k]?'on':''}" data-pr="${k}" aria-label="${l} done">${po[k]?IC.ok:''}</button><button class="tx" data-pr="${k}"><div>${l}</div></button></div>`).join('')+`</div>`;
-  h+=smCard();
+  h+=smCard()+fbCard();
   if(E.length)h+=`<div class="fcard a-up d3"><div class="fh"><b>Today’s Schedule</b></div>${E.map(x=>blk(x,t)).join('')}</div>`;
   const P=PJ();
   h+=`<div class="fcard a-up d3"><button class="fh" data-a="pjo"><b>Current Projects</b><span class="cn">${P.length||''}</span>${CHV(S.pjo)}</button>${S.pjo?`<div data-ob="p"><div class="pjs">${P.map(p=>`<button class="pj" data-pj="${p.id}"><b>${esc(p.ti)}</b>${pjPill(+p.p||0)}</button>`).join('')}<button class="pj e" data-a="pjnew"><b>+</b><small>New project</small></button></div><button class="lk3" data-tab="f">Team ›</button></div>`:''}</div>`;
@@ -730,6 +731,7 @@ function vSet(){
   h+=F.l.map(x=>`<div class="fr"><span class="av">${esc([...x.n][0]||'?')}</span><span class="tx"><div>${esc(x.n)}</div><small>${esc(x.c)}</small></span><button class="xb ${S.fx===x.c?'r':''}" data-fx="${esc(x.c)}">${S.fx===x.c?'Sure?':'✕'}</button></div>`).join('')||'<div class="emp">No friends added yet</div>';
   h+=`<div class="card code" style="margin-top:6px"><span>Your code</span><b>${F.c}</b><button data-a="cpy">Copy</button></div>`;
   h+=`<div class="kv"><div><span>Friends can see my progress</span><button class="sw ${F.sh?'on':''}" data-a="frsh" aria-label="Friends can see my progress"><i></i></button></div></div>`;
+  h+=`<div class="sec"><b>Fitbit</b></div><div class="kv"><div><span>${FB().rt?'Connected':'Sleep and steps'}</span><button class="lk" data-a="fbo">${FB().rt?'View':'Set up'}</button></div></div>`;
   h+=`<div class="sec"><b>Add a past day</b></div><div class="kv"><div><span>Paste the text Claude gave you</span><button class="lk" data-a="pdo">Paste</button></div></div>`;
   h+=`<div class="sec"><b>Finora</b></div><div class="kv"><div><span>${M.ln?'Linked with Finora':'Link with Finora'}</span><button class="lk" data-a="lnk">${M.ln?'View':'Link'}</button></div></div>`;
   return h;
@@ -971,6 +973,75 @@ function smSheet(){
 }
 function smAdd(){const e=$('sma'),v=e.value.trim().slice(0,30),m=SM();if(!v){e.focus();return}
   if(!m.ap.some(a=>smK(a)===smK(v))){m.ap.push(v);save()}S.smx=null;smSheet();smPull(1)}
+/* ---------- Fitbit sleep and steps (Google Health API). He makes his own Google Cloud OAuth client once and pastes its
+   two codes in Settings. The codes and the Google tokens stay only on this phone, in localStorage 'mylio-fb' (never in M). ---------- */
+const FBA='https://accounts.google.com/o/oauth2/v2/auth',FBT='https://oauth2.googleapis.com/token',FBH='https://health.googleapis.com/v4/users/me/dataTypes/';
+const FBS='https://www.googleapis.com/auth/googlehealth.sleep.readonly https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly';
+const fbRd=()=>location.origin+location.pathname;
+function FB(){try{return JSON.parse(localStorage.getItem('mylio-fb'))||{}}catch(e){return{}}}
+function fbSv(o){try{localStorage.setItem('mylio-fb',JSON.stringify(o))}catch(e){}}
+const b64u=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const fbJ=async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error&&typeof j.error==='string'?j.error:'h'+r.status);return j};
+async function fbGo(){
+  const ci=$('fbi').value.trim(),cs=$('fbs').value.trim();if(!ci||!cs){toast('Paste both codes first');return}
+  const v=b64u(crypto.getRandomValues(new Uint8Array(32))),st=b64u(crypto.getRandomValues(new Uint8Array(12)));
+  const ch=b64u(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v))));
+  fbSv({...FB(),ci,cs,pv:v,ps:st});
+  location.href=FBA+'?'+new URLSearchParams({client_id:ci,redirect_uri:fbRd(),response_type:'code',scope:FBS,access_type:'offline',prompt:'consent',state:st,code_challenge:ch,code_challenge_method:'S256'});
+}
+async function fbTok(p){const f=FB();
+  const j=await fbJ(await fetch(FBT,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:f.ci,client_secret:f.cs,...p})}));
+  if(!j.access_token)throw new Error('x');
+  const g=FB();g.at=j.access_token;g.ex=Date.now()+((+j.expires_in||3600)-60)*1e3;if(j.refresh_token)g.rt=j.refresh_token;delete g.er;fbSv(g);return g}
+async function fbCode(c){const f=FB();if(!f.ci||!f.pv)throw new Error('x');
+  await fbTok({grant_type:'authorization_code',code:c,redirect_uri:fbRd(),code_verifier:f.pv});const g=FB();delete g.pv;delete g.ps;fbSv(g)}
+async function fbAt(){let f=FB();if(f.at&&Date.now()<f.ex)return f.at;if(!f.rt)throw new Error('x');
+  try{f=await fbTok({grant_type:'refresh_token',refresh_token:f.rt})}
+  catch(e){if(e.message==='invalid_grant'){const g=FB();delete g.rt;delete g.at;g.er=1;fbSv(g)}throw e}return f.at}
+/* a sleep counts for the day it ended, in the phone's local time (Google gives the offset like "7200s") */
+const fbCd=(t,o)=>new Date(Date.parse(t)+(parseInt(o)||0)*1e3).toISOString().slice(0,10);
+const fbCv=x=>({date:{year:x.getFullYear(),month:x.getMonth()+1,day:x.getDate()},time:{hours:0,minutes:0,seconds:0,nanos:0}});
+let fbL=0,fbB=0;
+async function fbPull(f){
+  if(!FB().rt||fbB||(!f&&Date.now()-fbL<18e5))return;fbB=1;fbL=Date.now();
+  try{const H={Authorization:'Bearer '+await fbAt(),Accept:'application/json'},n=new Date(),a=add(n,-6),b=add(n,1),o={};
+    const q=encodeURIComponent(`sleep.interval.civil_end_time >= "${ds(a)}" AND sleep.interval.civil_end_time < "${ds(b)}"`);
+    const sj=await fbJ(await fetch(FBH+'sleep/dataPoints?pageSize=25&filter='+q,{headers:H}));
+    (sj.dataPoints||[]).forEach(p=>{const s=p.sleep;if(!s||!s.summary||!s.interval)return;const d=fbCd(s.interval.endTime,s.interval.endUtcOffset),D=o[d]||(o[d]={});D.sl=(D.sl||0)+(+s.summary.minutesAsleep||0)});
+    const rj=await fbJ(await fetch(FBH+'steps/dataPoints:dailyRollUp',{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({range:{start:fbCv(a),end:fbCv(b)},windowSizeDays:1})}));
+    (rj.rollupDataPoints||[]).forEach(p=>{const t=p.civilStartTime&&p.civilStartTime.date;if(!t||!p.steps)return;(o[t.year+'-'+p2(t.month)+'-'+p2(t.day)]||(o[t.year+'-'+p2(t.month)+'-'+p2(t.day)]={})).st=+p.steps.countSum||0});
+    const g=FB();const ch=JSON.stringify(o)!==JSON.stringify(g.s||{})||g.le;g.s=o;g.t=Date.now();delete g.le;fbSv(g);if(ch&&!$('ly').innerHTML&&S.tab==='d')render()}
+  catch(e){const g=FB();if(g.rt||g.er){if(g.rt)g.le=1;fbSv(g)}if(!$('ly').innerHTML&&S.tab==='d')render()}
+  fbB=0;
+}
+function fbCard(){const f=FB();if(!f.rt&&!f.er)return '';
+  if(!f.rt)return `<div class="fcard a-up d3" id="fb"><div class="fh"><b>Fitbit</b></div><div class="emp" style="padding:2px 0 12px;text-align:left">Google asks you to sign in again to keep showing your sleep and steps.</div><button class="bt" data-a="fbo" style="margin:0 0 10px">Sign in again</button></div>`;
+  const s=f.s||{},n=new Date(),t=ds(n),T=s[t]||{},W=[];for(let i=6;i>=0;i--){const d=ds(add(n,-i));W.push([d,(s[d]||{}).sl||0])}
+  const wm=Math.max(1,...W.map(x=>x[1])),sv=W.filter(x=>x[1]);
+  let h=`<div class="fcard a-up d3" id="fb"><div class="fh"><b>Fitbit</b><button class="sml2" data-a="fbo">Setup</button></div><div class="fb2"><div><small>Sleep last night</small><b>${T.sl?smT(T.sl):'–'}</b></div><div><small>Steps today</small><b>${T.st!=null?T.st.toLocaleString('en-US'):'–'}</b></div></div>`;
+  h+=`<div class="smw">${W.map(([d,v])=>`<div class="${d===t?'t':''}"><u style="height:${Math.max(4,Math.round(v/wm*48))}px"></u><small>${DN[wd(pd(d))][0]}</small></div>`).join('')}</div>`;
+  return h+`<div class="smn">${f.le?'Couldn’t reach Fitbit just now':'Sleep, last 7 days'+(sv.length?': about '+smT(sv.reduce((q,x)=>q+x[1],0)/sv.length)+' a night':'')}</div></div>`;
+}
+function fbSheet(){const f=FB();
+  let h=`<div class="bk" data-a="x"><div class="sh"><h3>Fitbit</h3>`;
+  if(f.rt)h+=`<div class="note">Connected. Mylio reads your sleep and steps when you open it, every 30 minutes at most.</div><button class="bt" data-a="fbup">Update now</button><button class="gh r" data-a="fbdc">${S.fbx?'Sure? Disconnect':'Disconnect'}</button>`;
+  else h+=`<div class="note">Fitbit shares your data through Google. Make your own Google app once, then paste its two codes here. They stay on this phone.</div>`
+    +`<label class="lb">Link to add in Google as the redirect</label><div class="smi"><input class="in" readonly value="${esc(fbRd())}"><button class="bt" data-a="fbcr">Copy</button></div>`
+    +`<label class="lb" for="fbi">Client ID</label><input id="fbi" class="in" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(f.ci||'')}">`
+    +`<label class="lb" for="fbs">Client secret</label><input id="fbs" class="in" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(f.cs||'')}">`
+    +`<button class="bt" data-a="fbgo">Sign in with Google</button>`
+    +(f.pv?`<label class="lb" for="fbc">Got a code in Safari instead? Paste it here</label><div class="smi"><input id="fbc" class="in" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="bt" data-a="fbcu">Use</button></div>`:'');
+  $('ly').innerHTML=h+`<button class="gh" data-a="x">Close</button></div></div>`;
+}
+function fbCp(v,m){(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast(m)).catch(()=>toast('Couldn’t copy, hold on it to copy'))}
+async function fbUse(c){try{await fbCode(c);$('ly').innerHTML='';render();toast('Fitbit connected');fbPull(1)}catch(e){toast('That didn’t work. Sign in again')}}
+/* coming back from Google: in the Mylio app finish at once; in a Safari tab (other storage) show the code to copy */
+function fbBoot(){const q=new URLSearchParams(location.search),c=q.get('code');if(!c&&!q.get('error'))return;
+  try{history.replaceState(null,'',fbRd())}catch(e){}
+  if(!c){toast('Google sign-in was cancelled');return}
+  const f=FB();if(f.pv&&f.ps===q.get('state')){fbUse(c);return}
+  S.fbc=c;$('ly').innerHTML=`<div class="bk"><div class="sh"><h3>One more step</h3><div class="note">Google opened this page outside the Mylio app. Copy this code, open Mylio from your home screen, go to Settings, Fitbit, and paste it there.</div><input class="in" readonly value="${esc(c)}"><button class="bt" data-a="fbcc">Copy code</button><button class="gh" data-a="x">Close</button></div></div>`;
+}
 /* a past day written out as text: {"d":"YYYY-MM-DD","pr":["d","a"],"rp":["No sugar today"],"t":["Outing"]}
    pr = prayers/adhkar done, rp = repeating tasks done that day, t = one-off tasks done that day; adds only, never removes */
 function pdAdd(v){let o;try{o=JSON.parse(v)}catch(e){return 0}
@@ -1024,6 +1095,13 @@ document.addEventListener('click',e=>{
   if(A==='bell'){bellSheet();return}
   if(A==='sms'){S.smx=null;smSheet();return}
   if(A==='smadd'){smAdd();return}
+  if(A==='fbo'){S.fbx=0;fbSheet();return}
+  if(A==='fbgo'){fbGo();return}
+  if(A==='fbcr'){fbCp(fbRd(),'Link copied');return}
+  if(A==='fbcc'){fbCp(S.fbc||'','Code copied');return}
+  if(A==='fbcu'){const v=$('fbc').value.trim();if(!v){$('fbc').focus();return}fbUse(v);return}
+  if(A==='fbup'){fbPull(1);$('ly').innerHTML='';render();toast('Updating');return}
+  if(A==='fbdc'){if(!S.fbx){S.fbx=1;fbSheet();return}S.fbx=0;localStorage.removeItem('mylio-fb');$('ly').innerHTML='';render();toast('Fitbit disconnected');return}
   if(A==='pjnew'){pjSheet('');setTimeout(()=>$('pti')&&$('pti').focus(),50);return}
   if(A==='pjsv'){const ti=$('pti').value.trim();if(!ti){$('pti').focus();return}const P=PJ(),x=S.pjE&&P.find(p=>p.id===S.pjE);if(x){x.ti=ti;x.p=S.pjP}else P.push({id:uid(),ti,p:S.pjP});save();$('ly').innerHTML='';render();return}
   if(A==='pjdl'){if(!S.del){S.del=1;a.textContent='Sure? Tap again';return}M.pj=PJ().filter(p=>p.id!==S.pjE);S.del=0;save();$('ly').innerHTML='';render();return}
@@ -1095,7 +1173,7 @@ document.addEventListener('touchend',e=>{if(!cx)return;const t=e.changedTouches[
 let sy=null;document.addEventListener('touchstart',e=>{const s=e.target.closest('.sh');sy=s&&s.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
 document.addEventListener('touchend',e=>{if(sy!=null&&e.changedTouches[0].clientY-sy>90)shut();sy=null},{passive:true});
 
-render();setTimeout(()=>document.body.classList.add('settled'),900);remind();lnPush();lnPull();
+render();setTimeout(()=>document.body.classList.add('settled'),900);remind();lnPush();lnPull();fbBoot();
 setInterval(remind,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();remind();lnPush();lnPull()}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
