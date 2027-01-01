@@ -397,7 +397,7 @@ body.settled .mini{animation:none}
 .pcm{display:block;margin:18px auto 20px;font-size:34px;font-weight:800;letter-spacing:-.8px;color:var(--ink)}.pcm span{font-size:18px;font-weight:600;color:var(--sub)}
 .pcw{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:10.5px;font-weight:500;letter-spacing:.4px;color:#8a847a;margin-bottom:10px}
 .pcg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px 5px;touch-action:pan-y}
-.pcd{height:60px;min-width:0;border-radius:10px;border:1px solid #ebe6dc;background:var(--card);padding:5px 4px 3px 6px;display:flex;flex-direction:column;align-items:stretch;gap:1px;overflow:hidden;text-align:left}
+.pcd{height:68px;min-width:0;border-radius:10px;border:1px solid #ebe6dc;background:var(--card);padding:5px 4px 3px 6px;display:flex;flex-direction:column;align-items:stretch;gap:1px;overflow:hidden;text-align:left}
 .pcd b{font-size:13px;font-weight:700;line-height:16px;color:var(--ink);align-self:flex-start;margin-bottom:2px}
 .pcd i{font-style:normal;font-size:6.5px;line-height:1.35;color:#5d5850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;unicode-bidi:plaintext;text-align:left}
 .pcd i:before{content:"";display:inline-block;width:3px;height:4px;background:currentColor;margin-inline-end:2px;vertical-align:middle}
@@ -644,7 +644,7 @@ function vMonth(){
     const f=new Date(y,m,1),st=add(f,-wd(f));
     h+=`<div class="pcw">${['SUN','MON','TUE','WED','THU','FRI','SAT'].map(n=>`<span>${n}</span>`).join('')}</div><div class="pcg">`;
     for(let i=0;i<42;i++){
-      const d=add(st,i),s=ds(d),om=d.getMonth()!==m;if(i>=35&&om)break;
+      const d=add(st,i),s=ds(d),om=d.getMonth()!==m;if(i%7===0&&i>=28&&om)break;
       const L=on(s).filter(cfOk),T=L.filter(x=>x.k==='t'),all=L.length&&T.length===L.length&&T.every(x=>x.ok);
       h+=`<button class="pcd ${om?'o':''} ${s===today?'t':''} ${L.length?(all?'f a':'f'):''}" data-d="${s}"><b>${d.getDate()}</b>${L.slice(0,3).map(x=>`<i class="${x.ok?'dn':''}">${esc(x.ti)}</i>`).join('')}</button>`;
     }
