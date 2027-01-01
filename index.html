@@ -501,8 +501,8 @@ function ringRow(t){
   const L=todayTasks(t),n=L.filter(x=>x.ok).length,p=dayPct(t),C=2*Math.PI*35;
   return `<div class="rg"><div class="rw"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="35" stroke="#e8e3d9" stroke-width="9"/><circle cx="42" cy="42" r="35" stroke="var(--navy)" stroke-width="9" stroke-dasharray="${(C*p/100).toFixed(1)} ${C.toFixed(1)}"/></svg><b>${p}%</b></div><div class="tx"><b>Daily Progress</b><small>${L.length?'• '+n+' of '+L.length+' tasks done':'No tasks today'}</small></div></div>`;
 }
-/* the five daily prayers: repeat every day, ticked per day in M.pr[day] */
-const PRY=[['f','Fajr'],['d','Dhuhr'],['a','Asr'],['m','Maghrib'],['i','Isha']];
+/* the five daily prayers + morning adhkar after Fajr and evening adhkar after Asr: repeat every day, ticked per day in M.pr[day] */
+const PRY=[['f','Fajr'],['ma','Morning adhkar'],['d','Dhuhr'],['a','Asr'],['ea','Evening adhkar'],['m','Maghrib'],['i','Isha']];
 const prD=s=>(M.pr||{})[s]||{};
 const prN=s=>{const o=prD(s);return PRY.filter(([k])=>o[k]).length};
 function prTick(k,s){M.pr=M.pr||{};const o=M.pr[s]||(M.pr[s]={});if(o[k])delete o[k];else o[k]=1;if(!Object.keys(o).length)delete M.pr[s]}
@@ -521,14 +521,14 @@ function vToday(){
   const st=add(n0,-wd(n0)),W=wkTasks(st),wn=W.filter(x=>x.ok).length,po=prD(t);
   let h=`<div class="hhb a-up"><div><h1>${nm?hi+', <span class="u">'+esc(nm)+'</span>':hi}</h1><div class="sb">Mylio · ${DN[wd(n0)]} ${n0.getDate()} ${MN[n0.getMonth()].slice(0,3)}</div></div><div class="hb"><button class="icon" data-a="bell" aria-label="Coming up">${IC.bl}${bd?'<i class="bd"></i>':''}</button><button class="icon av3" data-tab="s" aria-label="Settings">${c?esc(c):IC.us}</button></div></div>`;
   h+=`<div class="bank a-up d1"><div class="bt1"><span>${IC.cl}Today</span><i class="chip2">${n0.getDate()}</i></div><div class="big" id="pbig" data-v="${p}">${p}<span class="cur">%</span></div>`;
-  h+=`<div class="minis"><button class="mini" data-go="tk"><span>Tasks</span><b>${tn}/${T.length}</b></button><button class="mini" data-go="pr"><span>Prayers</span><b>${pn}/5</b></button><button class="mini" data-tab="h"><span>Habits</span><b>${hn}/${H.length}</b></button></div>`;
+  h+=`<div class="minis"><button class="mini" data-go="tk"><span>Tasks</span><b>${tn}/${T.length}</b></button><button class="mini" data-go="pr"><span>Prayers</span><b>${pn}/${PRY.length}</b></button><button class="mini" data-tab="h"><span>Habits</span><b>${hn}/${H.length}</b></button></div>`;
   h+=`<div class="bkn"><div><span>This week</span><b>${W.length?wn+' / '+W.length+' tasks':'No tasks yet'}</b></div><i><u style="width:${W.length?Math.round(wn/W.length*100):0}%"></u></i></div></div>`;
-  h+=`<div class="fcard a-up d2" id="tk"><div class="fh"><b>Today’s Tasks</b><span class="cn">${tn+pn} of ${T.length+5}</span></div>`;
+  h+=`<div class="fcard a-up d2" id="tk"><div class="fh"><b>Today’s Tasks</b><span class="cn">${tn+pn} of ${T.length+PRY.length}</span></div>`;
   h+=T.map(x=>{
     const sub=x.d&&x.d<t&&!x.ok?`<span class="cl">from ${dLab(x.d)}</span>`:x.s?'('+t12(x.s)+')':'';
     return `<div class="tk3 ${x.ok?'dn':''}"><button class="rc ${x.ok?'on':''}" data-ck="${x.id}" aria-label="Done">${x.ok?IC.ok:''}</button><button class="tx" data-it="${x.id}" data-on=""><div>${esc(x.ti)}</div>${sub?`<small>${sub}</small>`:''}</button></div>`}).join('')
     ||`<div class="emp">No tasks yet. Add one with +</div>`;
-  h+=`<div class="prl" id="pr">Prayers</div>`+PRY.map(([k,l])=>`<div class="tk3 pry ${po[k]?'dn':''}"><button class="rc ${po[k]?'on':''}" data-pr="${k}" aria-label="${l} done">${po[k]?IC.ok:''}</button><button class="tx" data-pr="${k}"><div>${l}</div></button></div>`).join('')+`</div>`;
+  h+=`<div class="prl" id="pr">Prayers &amp; adhkar</div>`+PRY.map(([k,l])=>`<div class="tk3 pry ${po[k]?'dn':''}"><button class="rc ${po[k]?'on':''}" data-pr="${k}" aria-label="${l} done">${po[k]?IC.ok:''}</button><button class="tx" data-pr="${k}"><div>${l}</div></button></div>`).join('')+`</div>`;
   if(E.length)h+=`<div class="fcard a-up d3"><div class="fh"><b>Today’s Schedule</b></div>${E.map(x=>blk(x,t)).join('')}</div>`;
   const P=PJ();
   h+=`<div class="fcard a-up d3"><button class="fh" data-a="pjo"><b>Current Projects</b><span class="cn">${P.length||''}</span>${CHV(S.pjo)}</button>${S.pjo?`<div data-ob="p"><div class="pjs">${P.map(p=>`<button class="pj" data-pj="${p.id}"><b>${esc(p.ti)}</b>${pjPill(+p.p||0)}</button>`).join('')}<button class="pj e" data-a="pjnew"><b>+</b><small>New project</small></button></div><button class="lk3" data-tab="f">Team ›</button></div>`:''}</div>`;
