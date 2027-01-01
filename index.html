@@ -868,11 +868,12 @@ const ub64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
 const hx=u=>[...u].map(x=>x.toString(16).padStart(2,'0')).join('');
 const sha=async x=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x)));
 const lnKey=()=>crypto.subtle.importKey('raw',ub64(M.ln.k),'AES-GCM',false,['encrypt','decrypt']);
+const MV6='bXY2';
 async function lnMake(phone,pin){                 // same steps as Finora's sync key
   const E=new TextEncoder(),ph=String(phone).replace(/\D/g,'').slice(-9),m=await crypto.subtle.importKey('raw',E.encode(ph+':'+pin),'PBKDF2',false,['deriveBits']),
     d=x=>crypto.subtle.deriveBits({name:'PBKDF2',salt:E.encode(x),iterations:150000,hash:'SHA-256'},m,256).then(b=>new Uint8Array(b));
   const id=hx(await d('finora-id')),k=b64(await d('finora-key')),r=await rpc('vget',{p_id:id});
-  if(!r||!r.length)return null;
+  if(!r||!r.length||r[0].blob===MV6)return null;   // MV6 = Finora PIN was changed
   return{b:hx(await sha(id+':mylio-b')),j:hx(await sha(id+':mylio-j')),k:b64(await sha(k+':mylio-k'))};
 }
 function lnDel(id){M.lnd=M.lnd||[];if(!M.lnd.includes(id))M.lnd.push(id)}
@@ -891,7 +892,7 @@ async function lnPush(){
 let lnL=0;
 async function lnPull(){
   if(!M.ln||Date.now()-lnL<20000)return;lnL=Date.now();
-  try{const r=await rpc('vget',{p_id:M.ln.j});if(!r||!r.length)return;const b=ub64(r[0].blob),o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},await lnKey(),b.slice(12))));
+  try{const r=await rpc('vget',{p_id:M.ln.j});if(!r||!r.length)return;if(r[0].blob===MV6){M.ln=null;M.lj=null;M.lnp=null;M.lnv=1;localStorage.setItem('mylio',JSON.stringify(M));if(!$('ly').innerHTML)render();return}const b=ub64(r[0].blob),o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},await lnKey(),b.slice(12))));
     if(JSON.stringify(o)!==JSON.stringify(M.lj)){M.lj=o;localStorage.setItem('mylio',JSON.stringify(M));if(!$('ly').innerHTML)render();remind()}}catch(e){}
 }
 /* unpaid circle installments: each one is due on the 25th of its month (same rule as Finora) */
@@ -902,15 +903,15 @@ function jamIt(){
 }
 function lnSheet(){
   $('ly').innerHTML=M.ln?`<div class="bk" data-a="x"><div class="sh"><h3>🔗 Linked with Finora</h3><div class="kv"><div><span>Photo bookings</span><b>Go to Finora</b></div><div><span>Savings installments</span><b>Come from Finora</b></div></div><div style="color:var(--sub);font-size:13px;margin:10px 2px 0">Each booking with a price goes into Finora as income not received yet, with its invoice, when you open Finora on your phone.</div><button class="gh r" data-a="lnx">${S.del?'Sure? Tap again':'Unlink'}</button><button class="gh" data-a="x">OK</button></div></div>`
-  :`<div class="bk" data-a="x"><div class="sh"><h3>🔗 Link with Finora</h3><div style="color:var(--sub);font-size:13px">The same phone number and PIN as Finora sync. They aren’t kept here.</div><label class="lb" for="lnp">Phone number</label><input id="lnp" class="in" inputmode="tel" autocomplete="off"><label class="lb" for="lnc">PIN</label><input id="lnc" class="in" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="letter-spacing:8px"><div id="lne" style="color:var(--red);font-size:13px;min-height:18px;margin-top:8px"></div><button class="bt" data-a="lns">Link</button><button class="gh" data-a="x">Cancel</button></div></div>`;
+  :`<div class="bk" data-a="x"><div class="sh"><h3>🔗 Link with Finora</h3>${M.lnv?'<div style="color:var(--red);font-size:13px;margin-bottom:6px">Your Finora PIN changed, link again with the new PIN.</div>':''}<div style="color:var(--sub);font-size:13px">The same phone number and PIN as Finora sync. They aren’t kept here.</div><label class="lb" for="lnp">Phone number</label><input id="lnp" class="in" inputmode="tel" autocomplete="off"><label class="lb" for="lnc">PIN</label><input id="lnc" class="in" type="password" inputmode="numeric" maxlength="6" autocomplete="off" style="letter-spacing:8px"><div id="lne" style="color:var(--red);font-size:13px;min-height:18px;margin-top:8px"></div><button class="bt" data-a="lns">Link</button><button class="gh" data-a="x">Cancel</button></div></div>`;
 }
 async function lnGo(){
   const p=$('lnp').value,c=$('lnc').value.trim(),e=$('lne'),b=document.querySelector('[data-a="lns"]');
-  if(p.replace(/\D/g,'').length<9){$('lnp').focus();return}if(!/^\d{4}$/.test(c)){$('lnc').focus();return}
+  if(p.replace(/\D/g,'').length<9){$('lnp').focus();return}if(!/^(\d{4}|\d{6})$/.test(c)){$('lnc').focus();return}
   b.disabled=true;b.textContent='One moment…';e.textContent='';
   let L=null,err='';try{L=await lnMake(p,c);if(!L)err='Wrong number or PIN, or sync is off in Finora'}catch(x){err='No internet, try again'}
   if(!L){e.textContent=err;b.disabled=false;b.textContent='Link';return}
-  L.at=Date.now();M.ln=L;M.lnp=null;save();lnL=0;lnPull();$('ly').innerHTML='';render();toast('🔗 Linked with Finora');
+  L.at=Date.now();M.ln=L;M.lnp=null;M.lnv=0;save();lnL=0;lnPull();$('ly').innerHTML='';render();toast('🔗 Linked with Finora');
 }
 
 /* ---------- social media time: iPhone Shortcuts tell the server when an app opens and closes, Mylio adds up the minutes ---------- */
