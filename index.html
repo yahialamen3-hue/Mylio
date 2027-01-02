@@ -426,6 +426,16 @@ body.settled .mini{animation:none}
 .smw{display:flex;gap:6px;align-items:flex-end;padding:14px 0 2px}.smw div{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px}
 .smw u{width:100%;max-width:22px;border-radius:6px;background:#ddd7cb}.smw .t u{background:var(--yel)}.smw small{font-size:10.5px;color:var(--sub)}
 .smn{font-size:12px;color:var(--sub);padding:6px 0 8px}
+/* day schedule */
+.dsv{padding:6px 2px 24px}
+.dst{font-family:ui-serif,"New York",Georgia,"Times New Roman",serif;font-weight:400;font-size:40px;line-height:1.05;letter-spacing:-.5px;color:var(--ink);margin:4px 0 0}.dst i{font-style:italic}
+.dsd{font-family:ui-serif,"New York",Georgia,serif;font-size:13px;color:var(--ink);opacity:.8;margin:6px 0 18px}
+.dsa{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--sub);font-size:24px;line-height:1;font-weight:300;margin-bottom:22px}
+.dsr{display:flex;align-items:center;gap:10px;width:100%;padding:7px 0;background:none;border:0;text-align:left;color:var(--ink)}
+.dtp{flex:none;min-width:70px;text-align:center;font-family:ui-serif,"New York",Georgia,serif;font-size:13px;background:var(--chip);border-radius:999px;padding:3px 9px}.dtp.e{color:var(--sub)}
+.dtn{flex:none;max-width:55%;font-family:ui-serif,"New York",Georgia,serif;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dtn small{font-family:-apple-system,sans-serif;font-size:10.5px;color:var(--sub);margin-left:6px}
+.dsr i{flex:1;height:1px;background:var(--line)}.dsr u{flex:none;width:11px;height:11px;border-radius:50%;background:var(--dark)}
+.dsr.dn .dtn{text-decoration:line-through;opacity:.5}
 .fb2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:2px 0 4px}.fb2 small{display:block;color:var(--sub);font-size:12.5px}.fb2 b{font-size:26px;font-weight:700;letter-spacing:-.5px}
 .smi{display:flex;gap:8px}.smi .in{flex:1;min-width:0}.smi .bt{width:auto;margin:0;padding:0 18px}
 .smk{background:var(--bg);border-radius:14px;padding:8px 12px;margin-top:10px}
@@ -647,7 +657,8 @@ function rRun(){
 const CG={d:'Daily Life',h:'Home',w:'Work & Projects'},cgOf=x=>CG[x.cg]?x.cg:'d';
 function vMonth(){
   const today=ds(new Date()),y=S.cur.getFullYear(),m=S.cur.getMonth();
-  let h=backB()+`<div class="pct"><button class="pcb" data-a="${S.v==='m'?'vw':'vm'}">${S.v==='m'?IC.gd+'Grid':IC.wl+'Week'}</button><button class="pcb r" data-a="today" aria-label="Today">${IC.rf}</button></div>`;
+  let h=backB()+`<div class="pct"><button class="pcb" data-a="${S.v==='m'?'vw':S.v==='w'?'vy':'vm'}">${S.v==='m'?IC.gd+'Grid':S.v==='w'?IC.wl+'Week':IC.wl+'Day'}</button><button class="pcb r" data-a="today" aria-label="Today">${IC.rf}</button></div>`;
+  if(S.v==='y')return h+vDay(S.sel);
   h+=`<button class="pcm" data-a="mpk">${MN[m]}${y!==new Date().getFullYear()?' <span>'+y+'</span>':''}</button>`;
   if(S.v==='m'){
     const f=new Date(y,m,1),st=add(f,-wd(f));
@@ -672,6 +683,24 @@ function vMonth(){
     h+=`<div class="wrow ${s===today?'t':''}"><div class="wd"><b>${d.getDate()}</b><span>${DN[i].slice(0,3)}</span><button class="add" data-new="${s}" aria-label="Add">+</button></div><div class="wb">${L.map(x=>blk(x,s)).join('')||'<div class="wz"></div>'}</div></div>`;
   }
   return h;
+}
+/* one day as a list by time, like his picture: wake up on top, sleep at the bottom.
+   Wake/sleep come from Fitbit when it's linked (wk = wake time of the sleep that ended that day, bs = bedtime of the
+   sleep that ended the next day); otherwise his usual times M.wk / M.sb, set by tapping the row. */
+const t12s=t=>t?t12(t).replace(' ','').toLowerCase():'';
+function vDay(s){
+  const d=pd(s),t=ds(new Date()),f=(FB().s)||{},fw=(f[s]||{}).wk,fb=(f[ds(add(d,1))]||{}).bs;
+  const nm=s===t?'Today’s':s===ds(add(new Date(),1))?'Tomorrow’s':s===ds(add(new Date(),-1))?'Yesterday’s':DN[wd(d)]+'’s';
+  const L=on(s).filter(x=>x.s).sort((a,b)=>a.s<b.s?-1:a.s>b.s?1:0);
+  const row=(tm,ti,at,dn,tag)=>`<button class="dsr ${dn?'dn':''}" ${at}><span class="dtp ${tm?'':'e'}">${tm?t12s(tm):'Set'}</span><span class="dtn">${esc(ti)}${tag?'<small>'+tag+'</small>':''}</span><i></i><u></u></button>`;
+  let h=`<div class="dsv"><h1 class="dst">${nm}<br><i>Schedule</i></h1><div class="dsd">${DN[wd(d)]}, ${MN[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}</div><button class="dsa" data-new="${s}" aria-label="Add">+</button><div class="dsl">`;
+  h+=row(fw||M.wk,'Wake up','data-a="wks"',0,fw?'Fitbit':'');
+  h+=L.map(x=>row(x.s,x.ti,`data-it="${x.id}" data-on="${s}"`,x.ok,'')).join('');
+  h+=row(fb||M.sb,'Sleep','data-a="sbs"',0,fb?'Fitbit':'');
+  return h+`</div></div>`;
+}
+function wsSheet(k){
+  $('ly').innerHTML=`<div class="bk" data-a="x"><div class="sh"><h3>${k==='wk'?'Usual wake-up time':'Usual sleep time'}</h3><div class="note">Used on days Fitbit has no time yet.</div><input id="wst" class="in" type="time" value="${esc(M[k]||'')}"><button class="bt" data-a="wsv" data-k="${k}">Save</button><button class="gh" data-a="x">Cancel</button></div></div>`;
 }
 /* month and year picker (the ▾ next to the month) */
 function mpSheet(){
@@ -1000,6 +1029,7 @@ async function fbAt(){let f=FB();if(f.at&&Date.now()<f.ex)return f.at;if(!f.rt)t
   catch(e){if(e.message==='invalid_grant'){const g=FB();delete g.rt;delete g.at;g.er=1;fbSv(g)}throw e}return f.at}
 /* a sleep counts for the day it ended, in the phone's local time (Google gives the offset like "7200s") */
 const fbCd=(t,o)=>new Date(Date.parse(t)+(parseInt(o)||0)*1e3).toISOString().slice(0,10);
+const fbHm=(t,o)=>new Date(Date.parse(t)+(parseInt(o)||0)*1e3).toISOString().slice(11,16);
 const fbCv=x=>({date:{year:x.getFullYear(),month:x.getMonth()+1,day:x.getDate()},time:{hours:0,minutes:0,seconds:0,nanos:0}});
 let fbL=0,fbB=0;
 async function fbPull(f){
@@ -1007,7 +1037,8 @@ async function fbPull(f){
   try{const H={Authorization:'Bearer '+await fbAt(),Accept:'application/json'},n=new Date(),a=add(n,-6),b=add(n,1),o={};
     const q=encodeURIComponent(`sleep.interval.civil_end_time >= "${ds(a)}" AND sleep.interval.civil_end_time < "${ds(b)}"`);
     const sj=await fbJ(await fetch(FBH+'sleep/dataPoints?pageSize=25&filter='+q,{headers:H}));
-    (sj.dataPoints||[]).forEach(p=>{const s=p.sleep;if(!s||!s.summary||!s.interval)return;const d=fbCd(s.interval.endTime,s.interval.endUtcOffset),D=o[d]||(o[d]={});D.sl=(D.sl||0)+(+s.summary.minutesAsleep||0)});
+    (sj.dataPoints||[]).forEach(p=>{const s=p.sleep;if(!s||!s.summary||!s.interval)return;const d=fbCd(s.interval.endTime,s.interval.endUtcOffset),D=o[d]||(o[d]={}),m=+s.summary.minutesAsleep||0;D.sl=(D.sl||0)+m;
+      if(m>(D.mx||0)){D.mx=m;D.wk=fbHm(s.interval.endTime,s.interval.endUtcOffset);D.bs=fbHm(s.interval.startTime,s.interval.startUtcOffset||s.interval.endUtcOffset)}});
     const rj=await fbJ(await fetch(FBH+'steps/dataPoints:dailyRollUp',{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({range:{start:fbCv(a),end:fbCv(b)},windowSizeDays:1})}));
     (rj.rollupDataPoints||[]).forEach(p=>{const t=p.civilStartTime&&p.civilStartTime.date;if(!t||!p.steps)return;(o[t.year+'-'+p2(t.month)+'-'+p2(t.day)]||(o[t.year+'-'+p2(t.month)+'-'+p2(t.day)]={})).st=+p.steps.countSum||0});
     const g=FB();const ch=JSON.stringify(o)!==JSON.stringify(g.s||{})||g.le;g.s=o;g.t=Date.now();delete g.le;fbSv(g);if(ch&&!$('ly').innerHTML&&S.tab==='d')render()}
@@ -1129,6 +1160,10 @@ document.addEventListener('click',e=>{
     F.g.push({id:'g'+Date.now().toString(36),ti,w:S.gw,d,st:'p'});save();shut();render();return}
   if(A==='vm'){S.v='m';render();return}
   if(A==='vw'){S.v='w';render();return}
+  if(A==='vy'){S.v='y';render();return}
+  if(A==='wks'){wsSheet('wk');return}
+  if(A==='sbs'){wsSheet('sb');return}
+  if(A==='wsv'){const k=a.dataset.k,v=$('wst').value;if(v)M[k]=v;else delete M[k];save();$('ly').innerHTML='';render();return}
   if(A==='pm'||A==='nm'){S.cur=new Date(S.cur.getFullYear(),S.cur.getMonth()+(A==='nm'?1:-1),1);render();return}
   if(A==='pw'||A==='nw'){const d=add(pd(S.sel),A==='nw'?7:-7);S.sel=ds(d);S.cur=new Date(d.getFullYear(),d.getMonth(),1);render();return}
   if(A==='today'){const d=new Date();S.sel=ds(d);S.cf='a';S.cur=new Date(d.getFullYear(),d.getMonth(),1);render();return}
@@ -1168,8 +1203,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='sma')
 document.addEventListener('change',e=>{if(S.f&&['fd','fs','fe'].includes(e.target.id)){readF();form()}});
 /* swipe down to close a sheet */
 /* swipe left/right on the month grid to change month */
-let cx=null;document.addEventListener('touchstart',e=>{cx=e.target.closest('.pcg')?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
-document.addEventListener('touchend',e=>{if(!cx)return;const t=e.changedTouches[0],dx=t.clientX-cx[0],dy=t.clientY-cx[1];cx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){S.cur=new Date(S.cur.getFullYear(),S.cur.getMonth()+(dx<0?1:-1),1);render()}},{passive:true});
+let cx=null;document.addEventListener('touchstart',e=>{cx=e.target.closest('.pcg,.dsv')?[e.touches[0].clientX,e.touches[0].clientY,!!e.target.closest('.dsv')]:null},{passive:true});
+document.addEventListener('touchend',e=>{if(!cx)return;const t=e.changedTouches[0],dx=t.clientX-cx[0],dy=t.clientY-cx[1],dv=cx[2];cx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){if(dv)S.sel=ds(add(pd(S.sel),dx<0?1:-1));else S.cur=new Date(S.cur.getFullYear(),S.cur.getMonth()+(dx<0?1:-1),1);render()}},{passive:true});
 let sy=null;document.addEventListener('touchstart',e=>{const s=e.target.closest('.sh');sy=s&&s.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
 document.addEventListener('touchend',e=>{if(sy!=null&&e.changedTouches[0].clientY-sy>90)shut();sy=null},{passive:true});
 
