@@ -527,6 +527,9 @@ b,strong,h1,h2,h3{font-weight:400}
 #spl b{font-family:'Mylio Script',cursive;font-weight:400;font-size:72px;line-height:1.1;color:var(--ink)}
 #spl span{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:17px;color:var(--ink)}#spl i{font-family:'IBM Plex Sans Arabic',sans-serif;font-style:normal;font-weight:300;font-size:14px;color:var(--sub);margin-top:4px}
 #spl.go{opacity:0;pointer-events:none}
+.dy0{display:block;margin:-12px auto 26px;font-size:14px;color:var(--sub);letter-spacing:.3px;border-bottom:1px solid #cfc9be;padding:0 2px 3px}
+.dyr{display:grid;grid-template-columns:96px 1fr 30px;gap:8px;align-items:center;margin:0 0 8px}.dyr small{grid-column:2;margin-top:-6px;font-size:12px;color:var(--sub)}
+.dyr .in{margin:0}.dyx{color:var(--sub);font-size:15px}
 
 .hd2{position:relative;display:block;text-align:center}.hd2>div{width:100%}.hd2 .t2{margin-bottom:6px!important}.hd2 .dte{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--sub)}
 .hd2 .av3{position:absolute;top:0;right:0;width:32px!important;height:32px!important;border-radius:16px!important;background:none!important;border:1px solid #cfc9be!important;font-size:14px!important;font-weight:300!important}
@@ -676,7 +679,7 @@ const pjPill=p=>p>=100?'<span class="pp g">Done</span>':p>0?`<span class="pp">${
 const CHV=o=>`<svg class="chv" viewBox="0 0 24 24" style="transform:rotate(${o?180:0}deg)"><path d="M6 9l6 6 6-6"/></svg>`;
 function vToday(){
   const n0=new Date(),t=ds(n0),T=todayTasks(t),me=meGet(),c=me&&me.name?[...me.name.trim()][0]:'',tn=T.filter(x=>x.ok).length,pn=prN(t),po=prD(t);
-  let h=`<div class="top4 a-up"><span>${DN[wd(n0)].slice(0,3)} ${n0.getDate()} ${MN[n0.getMonth()].slice(0,3)}</span><button class="av4" data-tab="s" aria-label="Settings">${c?esc(c):IC.us}</button></div><h1 class="scr a-up">Today</h1>`;
+  let h=`<div class="top4 a-up"><span>${DN[wd(n0)].slice(0,3)} ${n0.getDate()} ${MN[n0.getMonth()].slice(0,3)}</span><button class="av4" data-tab="s" aria-label="Settings">${c?esc(c):IC.us}</button></div><h1 class="scr a-up">Today</h1><button class="dy0 a-up" data-a="dyo">Tell Mylio your day…</button>`;
   h+=fbCard();
   const row=x=>`<div class="tk3 ${x.ok?'dn':''}"><button class="rc ${x.ok?'on':''}" data-ck="${x.id}" data-cd="${t}" aria-label="Done">${x.ok?IC.ok:''}</button><button class="tx" data-it="${x.id}" data-on=""><div>${esc(x.ti)}</div>${!x.rp&&x.d&&x.d<t&&!x.ok?`<small>from ${dLab(x.d)}</small>`:x.s?`<small>${t12(x.s)}</small>`:''}</button></div>`;
   // this month: one-off tasks with a date in this month, on a thin timeline
@@ -855,6 +858,7 @@ function vSet(){
   h+=`<div class="sec"><b>Fitbit</b></div><div class="kv"><div><span>${FB().rt?'Connected':'Sleep and steps'}</span><button class="lk" data-a="fbo">${FB().rt?'View':'Set up'}</button></div></div>`;
   h+=`<div class="sec"><b>Places</b></div><div class="kv"><div><span>${(M.sm&&M.sm.pl||[]).length?'Places: '+M.sm.pl.length:'Arrive and leave times'}</span><button class="lk" data-a="plo">${(M.sm&&M.sm.pl||[]).length?'View':'Set up'}</button></div></div>`;
   h+=`<div class="sec"><b>Add a past day</b></div><div class="kv"><div><span>Paste the text Claude gave you</span><button class="lk" data-a="pdo">Paste</button></div></div>`;
+  h+=`<div class="sec"><b>Gemini</b></div><div class="kv"><div><span>${GMK()?'Key saved on this phone':'Optional, free key'}</span><button class="lk" data-a="gmo">${GMK()?'View':'Add key'}</button></div></div>`;
   h+=`<div class="sec"><b>Social media</b></div><div class="kv"><div><span>Time on your apps</span><button class="lk" data-a="sms">${(M.sm&&M.sm.ap||[]).length?'View':'Set up'}</button></div></div>`;
   h+=`<div class="sec"><b>Finora</b></div><div class="kv"><div><span>${M.ln?'Linked with Finora':'Link with Finora'}</span><button class="lk" data-a="lnk">${M.ln?'View':'Link'}</button></div></div>`;
   h+=`<div class="slg"><b>Mylio</b><span>بسيط</span><i>العبقرية في التبسيط</i></div>`;
@@ -902,6 +906,78 @@ function readF(){const f=S.f;const g=id=>$(id)?$(id).value.trim():undefined;
   [['fti','ti'],['fd','d'],['fs','s'],['fe','e'],['fpl','pl'],['fpr','pr'],['fdp','dp'],['fu','u']].forEach(([i,k])=>{const v=g(i);if(v!==undefined)f[k]=v});}
 function newF(k,d){S.f={k:k||'t',ti:'',d:d===undefined?S.sel:d,s:'',e:'',pl:'',r:k==='t'?0:60,w:k==='l'?1:0,ty:'صور',pi:2,cg:'d'};form()}
 
+/* ---------- tell Mylio your day: free, offline reader of times ---------- */
+const DYW={'واحدة':1,'وحدة':1,'واحد':1,'اثنين':2,'إثنين':2,'ثنين':2,'زوز':2,'اتنين':2,'ثلاثة':3,'تلاتة':3,'ثلاث':3,'تلات':3,'اربعة':4,'أربعة':4,'اربع':4,'أربع':4,'خمسة':5,'خمس':5,'ستة':6,'ست':6,'سبعة':7,'سبع':7,'ثمانية':8,'تمنية':8,'ثمنية':8,'ثمان':8,'تمن':8,'تسعة':9,'تسع':9,'عشرة':10,'عشر':10,'حداش':11,'احداش':11,'احدعش':11,'حدعش':11,'إحدى عشر':11,'احدى عشر':11,'اطناش':12,'طناش':12,'اتناش':12,'ثناش':12,'اثنا عشر':12,'اثني عشر':12,
+ one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12};
+const DYN=Object.keys(DYW).sort((a,b)=>b.length-a.length).join('|');
+// a time: optional "the hour"/"at", a number (or a number word after "hour"), optional minutes, half/quarter, am/pm
+const DYT=new RegExp('(?:(?:ال|بال|لل|ل|ع)?ساع[ةه]\\s*|\\bat\\s+|@\\s*)?(?:(\\d{1,2})(?:\\s*[:.]\\s*(\\d{2}))?|(?<=ساع[ةه]\\s*|\\bat\\s+)('+DYN+')(?![\\u0621-\\u064Aa-z]))(?:\\s*(?:و\\s*)?(نص|نصف|ربع|ثلث|ونص|وربع|وثلث)(?![\\u0621-\\u064A]))?(?:\\s*(?:الا|إلا|غير)\\s*(ربع|ثلث))?(?:\\s*(a\\.?m\\.?|p\\.?m\\.?)(?![a-z]))?','gi');
+const DYAM=/(?:^|[\s،,])(?:ال|بال|في ال|ف)?(?:صبح|صباح|فجر)|\bmorning\b|\bam\b/i,DYNO=/(?:ال|بال|في ال|ف)?(?:ظهر|ضهر|ضحى)|\bnoon\b|\blunch\b/i,
+ DYPM=/(?:ال|بال|في ال|ف)?(?:عشي[ةه]|عصر|مغرب|مسا[ءي]?)|بعد\s*(?:ال)?(?:ظهر|ضهر)|\bafternoon\b|\bevening\b|\bpm\b/i,DYNI=/(?:ال|بال|في ال|ف)?(?:ليل|عشاء|عشا)(?![\u0621-\u064A])|\bnight\b|\btonight\b/i,
+ DYWK=/نوض|نصحى|نفيق|\bwake\b|\bget up\b/i,DYSL=/نرقد|نوم|رقاد|نايم|ننعس|\bsleep\b|\bbed\b/i;
+function dyNorm(t){return String(t||'').replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,m=>m).replace(/\s+/g,' ')}
+function dyClean(s){
+  s=s.replace(DYT,' ').replace(/(?:^|\s)(?:في|فى|على|عالساعة|من|الى|إلى|لين|حتى|and|then|at|from|to|till|until|i have|i've got|i will|i'll|i am|i'm|we have|we'll|gonna|going to|i need to|need to|have to)(?=\s|$)/gi,' ')
+   .replace(/(?:^|\s)(?:و?بعدين|ثم|بعدها|وبعدها|عندي|عندنا|لازم|نبي|بنبدا|تو|توا|اليوم|غدوة|غدوه|بكرة|بكرا|بعد غدوة|today|tomorrow)(?=\s|$)/gi,' ')
+   .replace(/(?:^|\s)(?:ال|بال|في ال|ف)?(?:صبح|صباح|فجر|ظهر|ضهر|عشي[ةه]|عصر|مغرب|مساء|مسا|ليل|بالليل)(?=\s|$)/g,' ').replace(/(?:^|\s)بعد(?=\s|$)/g,' ')
+   .replace(/\b(?:in the )?(?:morning|afternoon|evening|night|tonight)\b/gi,' ')
+   .replace(/(?:^|\s)ب(ن[\u0621-\u064A]{2,})/g,' $1').replace(/(?:^|\s)و(?=\s|$)/g,' ').replace(/^[\s\-–—:،,.و]+|[\s\-–—:،,.]+$/g,'').replace(/\s+/g,' ').trim();
+  if(/^[a-z]/.test(s))s=s[0].toUpperCase()+s.slice(1);return s}
+// text → [{d:'YYYY-MM-DD', s:'HH:MM' or '', ti}]
+function dyParse(txt,now){
+  now=now||new Date();const D0=new Date(now.getFullYear(),now.getMonth(),now.getDate());let off=0,prev=-1,prevOff=0;
+  const segs=[],raw=dyNorm(txt).split(/[\n،,;؛]+|\.(?!\d)|\s+(?:و?بعدين|ثم|وبعدها|بعدها|and then|then|after that)\s+/i);
+  // a segment with two times (not a range) is split at the second one
+  raw.forEach(r=>{const m=[...r.matchAll(DYT)];let a=0;
+    for(let i=1;i<m.length;i++){const g=r.slice(m[i-1].index+m[i-1][0].length,m[i].index);if(/^\s*(?:لين|ل|الى|إلى|حتى|to|till|until|-|–)\s*$/i.test(g))continue;
+      let cut=m[i].index;const dm=r.slice(a,cut).match(/\s+(و?)((?:بعد\s*)?(?:غدو[ةه]|بكر[ةا])|tomorrow|اليوم|today)\s*$/i);if(dm)cut-=dm[0].length-dm[1].length-1;let j=cut;const bw=r.slice(a,cut).match(/\s+و\s*$/);if(bw)j=cut-bw[0].length;if(dm&&dm[1])j=cut-1;segs.push(r.slice(a,j));a=cut}
+    segs.push(r.slice(a))});
+  const out=[];
+  segs.forEach(sg=>{const s=sg.trim();if(!s)return;
+    if(/بعد\s*(?:غدو[ةه]|بكر[ةا])|day after tomorrow/i.test(s))off=2;else if(/غدو[ةه]|بكر[ةا]|tomorrow/i.test(s))off=1;else if(/(?:^|\s)اليوم(?:\s|$)|\btoday\b/i.test(s))off=0;
+    if(off!==prevOff){prev=-1;prevOff=off}
+    DYT.lastIndex=0;const m=DYT.exec(s);const ti=dyClean(s);
+    if(!m){if(ti&&ti.length>1)out.push({d:off,s:'',ti});return}
+    let h=m[1]!=null?+m[1]:DYW[(m[3]||'').toLowerCase()],mi=m[2]!=null?+m[2]:0;if(h==null||h>23||mi>59)return;
+    const q=(m[4]||'').replace(/^و/,''),ex=m[5],ap=(m[6]||'').toLowerCase();
+    if(q==='نص'||q==='نصف')mi=30;else if(q==='ربع')mi=15;else if(q==='ثلث')mi=20;
+    if(h<=12){
+      if(ap.startsWith('p')){if(h<12)h+=12}else if(ap.startsWith('a')){if(h===12)h=0}
+      else if(DYAM.test(s)||DYWK.test(s)){if(h===12)h=0}
+      else if(DYPM.test(s)){if(h<12)h+=12}
+      else if(DYNI.test(s)){if(h===12)h=0;else if(h>=5)h+=12}
+      else if(DYNO.test(s)){if(h<=6)h+=12}
+      else if(DYSL.test(s)&&h>=7){h=h===12?0:h+12}
+      else if(h===12){}
+      else if(prev<0){if(h<=6)h+=12}
+      else if(h*60+mi<prev&&h+12<24&&(h+12)*60+mi>=prev)h+=12}
+    if(ex){h=(h+23)%24;mi=ex==='ربع'?45:40}
+    const t=h*60+mi;if(!(DYSL.test(s)&&t<300))prev=Math.max(prev,t);
+    out.push({d:off,s:String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0'),ti:ti||'Plan'})});
+  const ds2=n=>{const x=new Date(D0);x.setDate(x.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+  return out.map(x=>({d:ds2(x.d),s:x.s,ti:x.ti})).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:(a.s||'99')<(b.s||'99')?-1:(a.s||'99')>(b.s||'99')?1:0);
+}
+
+/* Gemini (optional): his own free key stays on this phone only, in its own storage */
+const GMK=()=>{try{return localStorage.getItem('mylio-gm')||''}catch(e){return ''}};
+async function dyGem(txt){
+  const k=GMK();if(!k||!navigator.onLine)return null;
+  const n=new Date(),p=`Today is ${ds(n)} (${DN[wd(n)]}), the time now is ${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}, time zone Africa/Tripoli. The user describes their plans in Libyan Arabic, Arabic or English (in Libyan Arabic غدوة means tomorrow and غدا means lunch). Turn it into schedule items. For each: date as YYYY-MM-DD, time as HH:MM in 24 hours (empty if no time), title short in the user's own language and words. Sort by date and time. Text:\n`+txt;
+  const body={contents:[{parts:[{text:p}]}],generationConfig:{temperature:0,responseMimeType:'application/json',responseSchema:{type:'ARRAY',items:{type:'OBJECT',properties:{date:{type:'STRING'},time:{type:'STRING'},title:{type:'STRING'}},required:['date','title']}}}};
+  for(const mo of ['gemini-flash-latest','gemini-2.5-flash']){
+    try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);
+      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${mo}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},body:JSON.stringify(body),signal:ac.signal});clearTimeout(tm);
+      if(r.status===404)continue;if(!r.ok)return null;
+      const j=await r.json(),t=j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts.map(x=>x.text||'').join('');
+      const a=JSON.parse(t||'[]');if(!Array.isArray(a))return null;
+      const L=a.map(x=>({d:/^\d{4}-\d\d-\d\d$/.test(x.date)?x.date:ds(n),s:/^\d{1,2}:\d\d$/.test(x.time||'')?x.time.padStart(5,'0'):'',ti:String(x.title||'').trim().slice(0,80)})).filter(x=>x.ti).slice(0,30);
+      return L.length?L:null}catch(e){return null}}
+  return null}
+function dySheet(){S.dy=null;$('ly').innerHTML=`<div class="bk" data-a="x"><div class="sh"><h3>Tell Mylio your day</h3><textarea id="dyt" class="in" rows="4" placeholder="الساعة 8 الصبح خدمة، 10 أكل، 11 بالليل نرقد"></textarea><div class="smn">Type it or use the microphone on your keyboard.${GMK()?' Gemini reads it when you are online.':''}</div><button class="bt" data-a="dyp">Sort my day</button></div></div>`}
+function dyList(){const L=S.dy.L,t=ds(new Date());
+  $('ly').innerHTML=`<div class="bk" data-a="x"><div class="sh"><h3>Your day</h3>${L.length?L.map((x,i)=>`<div class="dyr"><input type="time" class="in dys" data-dyi="${i}" value="${x.s}"><input class="in dyn" data-dyi="${i}" value="${esc(x.ti)}" dir="auto"><button class="dyx" data-dyx="${i}" aria-label="Remove">✕</button>${x.d!==t?`<small>${dLab(x.d)}</small>`:''}</div>`).join(''):'<div class="emp">I couldn’t find any times. Try “8 work, 1 lunch”.</div>'}<div class="smn">${S.dy.g?'Sorted by Gemini':'Sorted on your phone'}. Fix anything, then add.</div>${L.length?`<button class="bt" data-a="dys">Add ${L.length} to my day</button>`:''}<button class="gh" data-a="dyo">Back</button></div></div>`}
+function dyRead(){document.querySelectorAll('[data-dyi]').forEach(e=>{const x=S.dy.L[+e.dataset.dyi];if(!x)return;if(e.classList.contains('dys'))x.s=e.value;else x.ti=e.value.trim()})}
+function gmSheet(){$('ly').innerHTML=`<div class="bk" data-a="x"><div class="sh"><h3>Gemini</h3><div class="smn" style="margin:0 0 10px">Optional. With your own free key, Gemini reads “Tell Mylio your day” in any words. Without it, your phone sorts it by itself.</div><label class="lb" for="gmk">Your key</label><input id="gmk" class="in" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${GMK()?'Saved on this phone':'Paste your key'}"><div class="smn">The key stays on this phone only. On Google’s free plan, Google may use what you send to improve its services, so don’t write private things.</div><button class="bt" data-a="gms">Save</button>${GMK()?'<button class="gh r" data-a="gmx">Remove key</button>':''}</div></div>`}
 /* ---------- details sheet ---------- */
 function det(id,s){
   let x=M.it.find(y=>y.id===id)||jamIt().find(y=>y.id===id);if(!x)return;S.det={id,s};
@@ -1345,6 +1421,7 @@ document.addEventListener('click',e=>{
   const sx=t.closest('[data-smx]');if(sx){const i=+sx.dataset.smx;if(S.smx!==i){S.smx=i;smSheet();return}S.smx=null;SM().ap.splice(i,1);save();smSheet();render();return}
   const hn=t.closest('[data-hn]');if(hn){const td=ds(new Date()),k=ds(add(pd(S.hn||td),+hn.dataset.hn));S.hn=k>=td?null:k;render();return}
   const hd=t.closest('[data-hd]');if(hd){S.hd=S.hd===hd.dataset.hd?null:hd.dataset.hd;render();return}
+  const dx=t.closest('[data-dyx]');if(dx&&S.dy){dyRead();S.dy.L.splice(+dx.dataset.dyx,1);dyList();return}
   const it=t.closest('[data-it]');if(it){S.del=0;det(it.dataset.it,it.dataset.on);return}
   const nw=t.closest('[data-new]');if(nw){newF('t',nw.dataset.new);return}
   if(S.f){
@@ -1422,6 +1499,12 @@ document.addEventListener('click',e=>{
     save();S.f=null;S.det=null;if(f.d){const d=pd(f.d);S.cur=new Date(d.getFullYear(),d.getMonth(),1);if(S.day)S.day=f.d;else S.sel=f.d}render();if(S.day)daySheet(S.day);else $('ly').innerHTML='';
     if(f.r&&window.Notification&&Notification.permission==='default')Notification.requestPermission().then(render).catch(()=>{});
     return}
+  if(A==='dyo'){dySheet();setTimeout(()=>$('dyt')&&$('dyt').focus(),50);return}
+  if(A==='dyp'){const v=$('dyt').value.trim();if(!v){$('dyt').focus();return}a.disabled=true;a.textContent='Sorting…';dyGem(v).then(G=>{S.dy={v,L:G||dyParse(v),g:!!G};dyList()});return}
+  if(A==='dys'){dyRead();const L=S.dy.L.filter(x=>x.ti);L.forEach(x=>M.it.push({k:'t',ti:x.ti,d:x.d,s:x.s,e:'',pl:'',r:0,w:0,pi:2,cg:'d',lt:Date.now(),id:uid()}));save();$('ly').innerHTML='';S.dy=null;render();toast('Added '+L.length+' to your day');return}
+  if(A==='gmo'){gmSheet();return}
+  if(A==='gms'){const v=$('gmk').value.trim();if(v){try{localStorage.setItem('mylio-gm',v)}catch(e){}}$('ly').innerHTML='';render();toast(v?'Key saved on this phone':'Nothing changed');return}
+  if(A==='gmx'){try{localStorage.removeItem('mylio-gm')}catch(e){}$('ly').innerHTML='';render();return}
   if(A==='pdo'){pdSheet();setTimeout(()=>$('pdt')&&$('pdt').focus(),50);return}
   if(A==='pds'){const r=pdAdd($('pdt').value.trim());if(!r){toast('That text doesn\'t look right');return}$('ly').innerHTML='';render();toast('Added '+dLab(r));return}
   if(A==='lnk'){S.del=0;lnSheet();return}
