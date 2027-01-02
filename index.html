@@ -515,7 +515,7 @@ const PR={1:'High priority',2:'Normal',3:'Low'};
 function render(){
   $('app').innerHTML=S.tab==='m'?vMonth():S.tab==='f'?vFr():S.tab==='h'?vHab():S.tab==='s'?vSet():vToday();
   navSync();
-  if(S.tab==='d'){smPull();fbPull()}
+  if(S.tab==='d'){smPull();fbPull()}else if(S.tab==='m'&&S.v==='y')smPull();
 }
 /* bottom bar like the design: home, habits, calendar, settings; the round + shows on home only */
 function navSync(){
@@ -695,7 +695,9 @@ function vDay(s){
   const row=(tm,ti,at,dn,tag)=>`<button class="dsr ${dn?'dn':''}" ${at}><span class="dtp ${tm?'':'e'}">${tm?t12s(tm):'Set'}</span><span class="dtn">${esc(ti)}${tag?'<small>'+tag+'</small>':''}</span><i></i><u></u></button>`;
   let h=`<div class="dsv"><h1 class="dst">${nm}<br><i>Schedule</i></h1><div class="dsd">${DN[wd(d)]}, ${MN[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}</div><button class="dsa" data-new="${s}" aria-label="Add">+</button><div class="dsl">`;
   h+=row(fw||M.wk,'Wake up','data-a="wks"',0,fw?'Fitbit':'');
-  h+=L.map(x=>row(x.s,x.ti,`data-it="${x.id}" data-on="${s}"`,x.ok,'')).join('');
+  const V=((M.sm&&M.sm.v)||{})[s]||[],now=Date.now();
+  const R=L.map(x=>[x.s,row(x.s,x.ti,`data-it="${x.id}" data-on="${s}"`,x.ok,'')]).concat(V.map(([n,a,b])=>[hm(a),`<div class="dsr pv"><span class="dtp">${t12s(hm(a))}</span><span class="dtn">${esc(n)}<small>${b?'until '+t12s(hm(b)):now-a<16*36e5?'here now':''}</small></span><i></i><u></u></div>`]));
+  h+=R.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0).map(x=>x[1]).join('');
   h+=row(fb||M.sb,'Sleep','data-a="sbs"',0,fb?'Fitbit':'');
   return h+`</div></div>`;
 }
@@ -761,6 +763,7 @@ function vSet(){
   h+=`<div class="card code" style="margin-top:6px"><span>Your code</span><b>${F.c}</b><button data-a="cpy">Copy</button></div>`;
   h+=`<div class="kv"><div><span>Friends can see my progress</span><button class="sw ${F.sh?'on':''}" data-a="frsh" aria-label="Friends can see my progress"><i></i></button></div></div>`;
   h+=`<div class="sec"><b>Fitbit</b></div><div class="kv"><div><span>${FB().rt?'Connected':'Sleep and steps'}</span><button class="lk" data-a="fbo">${FB().rt?'View':'Set up'}</button></div></div>`;
+  h+=`<div class="sec"><b>Places</b></div><div class="kv"><div><span>${(M.sm&&M.sm.pl||[]).length?'Places: '+M.sm.pl.length:'Arrive and leave times'}</span><button class="lk" data-a="plo">${(M.sm&&M.sm.pl||[]).length?'View':'Set up'}</button></div></div>`;
   h+=`<div class="sec"><b>Add a past day</b></div><div class="kv"><div><span>Paste the text Claude gave you</span><button class="lk" data-a="pdo">Paste</button></div></div>`;
   h+=`<div class="sec"><b>Finora</b></div><div class="kv"><div><span>${M.ln?'Linked with Finora':'Link with Finora'}</span><button class="lk" data-a="lnk">${M.ln?'View':'Link'}</button></div></div>`;
   return h;
@@ -975,10 +978,11 @@ function smSum(ev,now){
 }
 let smL=0,smB=0;
 async function smPull(f){
-  if(!M.sm||!M.sm.ap.length||smB||(!f&&Date.now()-smL<60000))return;smB=1;smL=Date.now();
+  if(!M.sm||!(M.sm.ap.length||(M.sm.pl||[]).length)||smB||(!f&&Date.now()-smL<60000))return;smB=1;smL=Date.now();
   const st=add(new Date(),-7);st.setHours(0,0,0,0);
-  try{const s=smSum(await rpc('sm_get',{p_d:M.sm.id,p_from:st.toISOString()})||[],Date.now());
-    if(JSON.stringify(s)!==JSON.stringify(M.sm.s||{})){M.sm.s=s;localStorage.setItem('mylio',JSON.stringify(M));if(!$('ly').innerHTML&&S.tab==='d')render()}}catch(e){}
+  try{const ev=await rpc('sm_get',{p_d:M.sm.id,p_from:st.toISOString()})||[],now=Date.now(),
+      s=smSum(ev.filter(x=>String(x.a)[0]!=='@'),now),v=plSum(ev.filter(x=>String(x.a)[0]==='@'),now);
+    if(JSON.stringify([s,v])!==JSON.stringify([M.sm.s||{},M.sm.v||{}])){M.sm.s=s;M.sm.v=v;localStorage.setItem('mylio',JSON.stringify(M));if(!$('ly').innerHTML&&(S.tab==='d'||S.tab==='m'&&S.v==='y'))render()}}catch(e){}
   smB=0;
 }
 function smCard(){
@@ -1002,6 +1006,32 @@ function smSheet(){
 }
 function smAdd(){const e=$('sma'),v=e.value.trim().slice(0,30),m=SM();if(!v){e.focus();return}
   if(!m.ap.some(a=>smK(a)===smK(v))){m.ap.push(v);save()}S.smx=null;smSheet();smPull(1)}
+/* ---------- places: same server as social media. Arriving sends a="@Place"&e=o, leaving sends e=c.
+   Visits show in the Day view by time ("First Mall, 8:00am until 10:00am"). ---------- */
+const PLM=5;   // minutes: shorter visits are dropped (the phone sometimes says arrive/leave while passing by)
+/* events, oldest first → {day:[[name,arrive ms,leave ms or 0]]}; a visit goes to the day it started */
+function plSum(ev,now){
+  const P={},op={},o={};(M.sm.pl||[]).forEach(n=>P[smK(n)]=n);
+  const put=(k,t0,t1)=>{if(t1&&t1-t0<PLM*6e4)return;const d=ds(new Date(t0));(o[d]||(o[d]=[])).push([P[k],t0,t1])};
+  ev.forEach(x=>{const k=smK(String(x.a).slice(1)),t=Date.parse(x.at);if(!P[k]||isNaN(t))return;
+    if(x.e==='o'){if(op[k]==null)op[k]=t}
+    else if(op[k]!=null){put(k,op[k],t);op[k]=null}});
+  for(const k in op)if(op[k]!=null)put(k,op[k],0);
+  for(const d in o)o[d].sort((a,b)=>a[1]-b[1]);
+  return o;
+}
+const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+function plSheet(){
+  const m=SM(),pl=m.pl||[];
+  let h=`<div class="bk" data-a="x"><div class="sh"><h3>Places</h3><div class="note">When you arrive at a place and when you leave, Shortcuts tells Mylio, and the visit shows in your day schedule with its times.</div>`;
+  h+=`<label class="lb" for="pla">Add a place</label><div class="smi"><input id="pla" class="in" placeholder="First Mall" maxlength="28" autocomplete="off"><button class="bt" data-a="pladd">Add</button></div>`;
+  h+=pl.map((a,i)=>`<div class="smk"><div><b>${esc(a)}</b><button class="xb ${S.plx===i?'r':''}" data-plx="${i}">${S.plx===i?'Sure?':'✕'}</button></div><div><span>When I arrive</span><button class="cpb" data-plc="${i}o">Copy link</button></div><div><span>When I leave</span><button class="cpb" data-plc="${i}c">Copy link</button></div></div>`).join('');
+  if(pl.length)h+=`<div class="lb" style="margin-top:14px">For each place, make 2 automations in Shortcuts</div><ol class="stp"><li>Open <b>Shortcuts</b>, then <b>Automation</b>, then <b>+</b>, then <b>Arrive</b>.</li><li>Tap <b>Choose</b> next to Location, search for the place and tap <b>Done</b>. Pick <b>Run Immediately</b> and tap <b>Next</b>.</li><li>Tap <b>New Blank Automation</b>, add the action <b>Get Contents of URL</b> and paste the “When I arrive” link. Tap <b>Done</b>.</li><li>Do the same again with <b>Leave</b> and the “When I leave” link.</li></ol>`;
+  $('ly').innerHTML=h+`<button class="gh" data-a="x">Close</button></div></div>`;
+}
+function plAdd(){const e=$('pla'),v=e.value.trim().replace(/^@+/,'').slice(0,28),m=SM();if(!v){e.focus();return}
+  m.pl=m.pl||[];if(!m.pl.some(a=>smK(a)===smK(v))){m.pl.push(v);save()}S.plx=null;plSheet();smPull(1)}
+function cpU(u,el){(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link copied')).catch(()=>{const i=document.createElement('input');i.className='in';i.readOnly=true;i.value=u;el.replaceWith(i);i.focus();i.select()})}
 /* ---------- Fitbit sleep and steps (Google Health API). He makes his own Google Cloud OAuth client once and pastes its
    two codes in Settings. The codes and the Google tokens stay only on this phone, in localStorage 'mylio-fb' (never in M). ---------- */
 const FBA='https://accounts.google.com/o/oauth2/v2/auth',FBT='https://oauth2.googleapis.com/token',FBH='https://health.googleapis.com/v4/users/me/dataTypes/';
@@ -1105,8 +1135,9 @@ document.addEventListener('click',e=>{
   const put=t.closest('[data-put]');if(put){const x=M.it.find(y=>y.id===S.mv);if(x){x.d=put.dataset.put;save()}$('ly').innerHTML='';render();return}
   const pr=t.closest('[data-pr]');if(pr){prTick(pr.dataset.pr,pr.dataset.prd||ds(new Date()));save();refresh();return}
   const go=t.closest('[data-go]');if(go){const e=$(go.dataset.go);if(e){e.scrollIntoView({behavior:'smooth',block:'start'});e.classList.remove('fl');void e.offsetWidth;e.classList.add('fl')}return}
-  const sc=t.closest('[data-smc]');if(sc){const a=SM().ap[+sc.dataset.smc.slice(0,-1)];if(a==null)return;const u=smUrl(a,sc.dataset.smc.slice(-1));
-    (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link copied')).catch(()=>{const i=document.createElement('input');i.className='in';i.readOnly=true;i.value=u;sc.replaceWith(i);i.focus();i.select()});return}
+  const sc=t.closest('[data-smc]');if(sc){const a=SM().ap[+sc.dataset.smc.slice(0,-1)];if(a==null)return;cpU(smUrl(a,sc.dataset.smc.slice(-1)),sc);return}
+  const pq=t.closest('[data-plc]');if(pq){const a=(SM().pl||[])[+pq.dataset.plc.slice(0,-1)];if(a==null)return;cpU(smUrl('@'+a,pq.dataset.plc.slice(-1)),pq);return}
+  const px=t.closest('[data-plx]');if(px){const i=+px.dataset.plx;if(S.plx!==i){S.plx=i;plSheet();return}S.plx=null;SM().pl.splice(i,1);save();plSheet();render();return}
   const sx=t.closest('[data-smx]');if(sx){const i=+sx.dataset.smx;if(S.smx!==i){S.smx=i;smSheet();return}S.smx=null;SM().ap.splice(i,1);save();smSheet();render();return}
   const it=t.closest('[data-it]');if(it){S.del=0;det(it.dataset.it,it.dataset.on);return}
   const nw=t.closest('[data-new]');if(nw){newF('t',nw.dataset.new);return}
@@ -1126,6 +1157,8 @@ document.addEventListener('click',e=>{
   if(A==='bell'){bellSheet();return}
   if(A==='sms'){S.smx=null;smSheet();return}
   if(A==='smadd'){smAdd();return}
+  if(A==='plo'){S.plx=null;plSheet();return}
+  if(A==='pladd'){plAdd();return}
   if(A==='fbo'){S.fbx=0;fbSheet();return}
   if(A==='fbgo'){fbGo();return}
   if(A==='fbcr'){fbCp(fbRd(),'Link copied');return}
