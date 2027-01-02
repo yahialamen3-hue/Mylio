@@ -436,6 +436,21 @@ body.settled .mini{animation:none}
 .dtn{flex:none;max-width:55%;font-family:ui-serif,"New York",Georgia,serif;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dtn small{font-family:-apple-system,sans-serif;font-size:10.5px;color:var(--sub);margin-left:6px}
 .dsr i{flex:1;height:1px;background:var(--line)}.dsr u{flex:none;width:11px;height:11px;border-radius:50%;background:var(--dark)}
 .dsr.dn .dtn{text-decoration:line-through;opacity:.5}
+.hto{display:flex;gap:12px;margin-bottom:10px}.hring{position:relative;width:46%;flex:none;align-self:center}.hring svg{display:block;width:100%;transform:rotate(90deg)}
+.hring circle{fill:none;stroke:var(--chip);stroke-width:13}.hring circle.v{stroke:var(--navy);stroke-linecap:round}
+.hring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.hring b{font-size:26px;font-weight:700;letter-spacing:-.5px}.hring small{font-size:12px;color:var(--sub)}
+.hpl{flex:1;display:flex;flex-direction:column;gap:8px}.hp{border-radius:18px;padding:9px 14px;background:var(--card)}.hp small{display:block;font-size:12px;color:var(--sub)}.hp b{font-size:18px;font-weight:700}
+.hp.s1{background:var(--lav)}.hp.s2{background:var(--grn)}.hp.s4{background:var(--yel)}
+.hsh{display:flex;align-items:center;justify-content:space-between;margin:14px 2px 8px}.hsh b{font-size:17px}.hsh .ar{width:34px;height:34px;border-radius:17px;background:var(--chip);font-size:18px}.hsh .ar:disabled{opacity:.3}
+.h2c{display:grid;grid-template-columns:1fr 1fr;gap:10px}.h2c .fcard{padding:12px 14px;margin:0 0 10px}.h2c small{display:block;color:var(--sub);font-size:12.5px}.h2c b{display:block;font-size:28px;font-weight:700;letter-spacing:-.5px;margin:2px 0 6px}
+.hst{padding:12px 14px}.hsr{margin-bottom:10px}.hsr>div:first-child{font-size:14px;font-weight:600;margin-bottom:5px}.htr{position:relative;height:22px;border-radius:11px;background:var(--chip);overflow:hidden}
+.htr i{position:absolute;top:0;bottom:0;border-radius:4px}.htr .aw{background:var(--red)}.htr .rs{background:var(--amber);top:4px;bottom:4px}.htr .rm{background:#9d8ec2}.htr .lt{background:#b9b0a0}.htr .dp{background:var(--navy)}
+.htm{display:flex;justify-content:space-between;margin-top:6px;font-size:13px}.htm div:last-child{text-align:right}.htm small{display:block;color:var(--sub);font-size:11.5px}
+.hwhy{background:var(--card);border-radius:18px;padding:12px 14px;margin:0 0 10px;font-size:14.5px;line-height:1.6}.hwhy p{margin:0 0 6px}.hwhy small{color:var(--sub);font-size:11.5px}
+.hdr{padding:4px 14px}.hdd{display:flex;align-items:center;gap:8px;width:100%;padding:11px 0;border-bottom:1px solid var(--line);text-align:left;color:var(--ink)}.hdd b{flex:none;font-weight:600}.hdd span{flex:1;text-align:right;color:var(--sub);font-size:13px}
+.hdx{padding:6px 0 10px;border-bottom:1px solid var(--line)}.hdx div{display:flex;justify-content:space-between;padding:4px 0;font-size:14px}.hdx span{color:var(--sub)}.hdx b{font-weight:600;text-align:right}
+.fb3{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;padding:12px 0 10px;border-top:1px solid var(--line);margin-top:8px}.fb3 small,.fb4 small{display:block;color:var(--sub);font-size:12px}.fb3 b{font-size:18px;font-weight:700}
+.fb4{padding:4px 0 10px}.fb4 div{display:flex;justify-content:space-between;padding:4px 0;font-size:14px}.fb4 b{font-weight:600}
 .fb2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:2px 0 4px}.fb2 small{display:block;color:var(--sub);font-size:12.5px}.fb2 b{font-size:26px;font-weight:700;letter-spacing:-.5px}
 .smi{display:flex;gap:8px}.smi .in{flex:1;min-width:0}.smi .bt{width:auto;margin:0;padding:0 18px}
 .smk{background:var(--bg);border-radius:14px;padding:8px 12px;margin-top:10px}
@@ -494,6 +509,7 @@ let S={tab:'d',v:'m',cur:new Date(),sel:ds(new Date()),f:null,det:null,mv:null,d
 S.cur.setDate(1);
 
 const IC={
+  ht:'<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>',
   d:'<svg viewBox="0 0 24 24"><path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="M3.5 6.5l1.5 1.5 2.5-3M3.5 12l1.5 1.5 2.5-3M3.5 17.5l1.5 1.5 2.5-3"/></svg>',
   m:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>',
   f:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.6 14.2c2.4-.3 4.3 1.2 4.9 4.8"/></svg>',
@@ -513,15 +529,15 @@ const TY={'صور':'Photo','فيديو':'Video'};
 const PR={1:'High priority',2:'Normal',3:'Low'};
 
 function render(){
-  $('app').innerHTML=S.tab==='m'?vMonth():S.tab==='f'?vFr():S.tab==='h'?vHab():S.tab==='s'?vSet():vToday();
+  $('app').innerHTML=S.tab==='m'?vMonth():S.tab==='f'?vFr():S.tab==='h'?vHab():S.tab==='s'?vSet():S.tab==='hl'?vHealth():vToday();
   navSync();
-  if(S.tab==='d'){smPull();fbPull()}else if(S.tab==='m'&&S.v==='y')smPull();
+  if(S.tab==='d'){smPull();fbPull()}else if(S.tab==='hl')fbPull();else if(S.tab==='m'&&S.v==='y')smPull();
 }
 /* bottom bar like the design: home, habits, calendar, settings; the round + shows on home only */
 function navSync(){
   const v=$('nv');
   const nb=(k,l,i,c)=>`<button${c?' class="'+c+'"':''} data-tab="${k}" aria-label="${l}">${IC[i]}</button>`;
-  if(!v.firstChild)v.innerHTML=`<nav class="fnv">${nb('s','Settings','gr','cb')}<div class="np">${nb('h','Tasks','d')}${nb('d','Home','hm')}${nb('m','Calendar','m')}</div><button class="plus" data-a="qa" aria-label="Add">${IC.pl}</button></nav>`;
+  if(!v.firstChild)v.innerHTML=`<nav class="fnv">${nb('s','Settings','gr','cb')}<div class="np">${nb('h','Tasks','d')}${nb('d','Home','hm')}${nb('m','Calendar','m')}${nb('hl','Health','ht')}</div><button class="plus" data-a="qa" aria-label="Add">${IC.pl}</button></nav>`;
   const o=S.tab==='f'?'d':S.tab;
   v.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===o));
   v.classList.toggle('hm',S.tab==='d');
@@ -1035,14 +1051,14 @@ function cpU(u,el){(navigator.clipboard?navigator.clipboard.writeText(u):Promise
 /* ---------- Fitbit sleep and steps (Google Health API). He makes his own Google Cloud OAuth client once and pastes its
    two codes in Settings. The codes and the Google tokens stay only on this phone, in localStorage 'mylio-fb' (never in M). ---------- */
 const FBA='https://accounts.google.com/o/oauth2/v2/auth',FBT='https://oauth2.googleapis.com/token',FBH='https://health.googleapis.com/v4/users/me/dataTypes/';
-const FBS='https://www.googleapis.com/auth/googlehealth.sleep.readonly https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly';
+const FBS=['sleep','activity_and_fitness','health_metrics_and_measurements','nutrition'].map(x=>'https://www.googleapis.com/auth/googlehealth.'+x+'.readonly').join(' ');
 const fbRd=()=>location.origin+location.pathname;
 function FB(){try{return JSON.parse(localStorage.getItem('mylio-fb'))||{}}catch(e){return{}}}
 function fbSv(o){try{localStorage.setItem('mylio-fb',JSON.stringify(o))}catch(e){}}
 const b64u=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const fbJ=async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error&&typeof j.error==='string'?j.error:'h'+r.status);return j};
 async function fbGo(){
-  const ci=$('fbi').value.trim(),cs=$('fbs').value.trim();if(!ci||!cs){toast('Paste both codes first');return}
+  const f0=FB(),ci=$('fbi')?$('fbi').value.trim():f0.ci,cs=$('fbs')?$('fbs').value.trim():f0.cs;if(!ci||!cs){toast('Paste both codes first');return}
   const v=b64u(crypto.getRandomValues(new Uint8Array(32))),st=b64u(crypto.getRandomValues(new Uint8Array(12)));
   const ch=b64u(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v))));
   fbSv({...FB(),ci,cs,pv:v,ps:st});
@@ -1053,7 +1069,7 @@ async function fbTok(p){const f=FB();
   if(!j.access_token)throw new Error('x');
   const g=FB();g.at=j.access_token;g.ex=Date.now()+((+j.expires_in||3600)-60)*1e3;if(j.refresh_token)g.rt=j.refresh_token;delete g.er;fbSv(g);return g}
 async function fbCode(c){const f=FB();if(!f.ci||!f.pv)throw new Error('x');
-  await fbTok({grant_type:'authorization_code',code:c,redirect_uri:fbRd(),code_verifier:f.pv});const g=FB();delete g.pv;delete g.ps;fbSv(g)}
+  await fbTok({grant_type:'authorization_code',code:c,redirect_uri:fbRd(),code_verifier:f.pv});const g=FB();delete g.pv;delete g.ps;g.sc=FBS;fbSv(g)}
 async function fbAt(){let f=FB();if(f.at&&Date.now()<f.ex)return f.at;if(!f.rt)throw new Error('x');
   try{f=await fbTok({grant_type:'refresh_token',refresh_token:f.rt})}
   catch(e){if(e.message==='invalid_grant'){const g=FB();delete g.rt;delete g.at;g.er=1;fbSv(g)}throw e}return f.at}
@@ -1064,28 +1080,138 @@ const fbCv=x=>({date:{year:x.getFullYear(),month:x.getMonth()+1,day:x.getDate()}
 let fbL=0,fbB=0;
 async function fbPull(f){
   if(!FB().rt||fbB||(!f&&Date.now()-fbL<18e5))return;fbB=1;fbL=Date.now();
-  try{const H={Authorization:'Bearer '+await fbAt(),Accept:'application/json'},n=new Date(),a=add(n,-6),b=add(n,1),o={};
+  try{const H={Authorization:'Bearer '+await fbAt(),Accept:'application/json'},n=new Date(),a=add(n,-7),b=add(n,1),o={},N={};
     const q=encodeURIComponent(`sleep.interval.civil_end_time >= "${ds(a)}" AND sleep.interval.civil_end_time < "${ds(b)}"`);
     const sj=await fbJ(await fetch(FBH+'sleep/dataPoints?pageSize=25&filter='+q,{headers:H}));
     (sj.dataPoints||[]).forEach(p=>{const s=p.sleep;if(!s||!s.summary||!s.interval)return;const d=fbCd(s.interval.endTime,s.interval.endUtcOffset),D=o[d]||(o[d]={}),m=+s.summary.minutesAsleep||0;D.sl=(D.sl||0)+m;
-      if(m>(D.mx||0)){D.mx=m;D.wk=fbHm(s.interval.endTime,s.interval.endUtcOffset);D.bs=fbHm(s.interval.startTime,s.interval.startUtcOffset||s.interval.endUtcOffset)}});
+      if(m>(D.mx||0)){D.mx=m;D.wk=fbHm(s.interval.endTime,s.interval.endUtcOffset);D.bs=fbHm(s.interval.startTime,s.interval.startUtcOffset||s.interval.endUtcOffset);
+        const P=x=>Date.parse(x);N[d]={b:P(s.interval.startTime),e:P(s.interval.endTime),a:m,i:+s.summary.minutesInSleepPeriod||0,
+          s:(s.stages||[]).map(x=>[String(x.type),P(x.startTime),P(x.endTime)]).filter(x=>x[2]>x[1]),w:(s.shortAwakenings||[]).map(x=>[P(x.startTime),P(x.endTime)]).filter(x=>x[1]>=x[0])}}});
     const rj=await fbJ(await fetch(FBH+'steps/dataPoints:dailyRollUp',{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({range:{start:fbCv(a),end:fbCv(b)},windowSizeDays:1})}));
     (rj.rollupDataPoints||[]).forEach(p=>{const t=p.civilStartTime&&p.civilStartTime.date;if(!t||!p.steps)return;(o[t.year+'-'+p2(t.month)+'-'+p2(t.day)]||(o[t.year+'-'+p2(t.month)+'-'+p2(t.day)]={})).st=+p.steps.countSum||0});
-    const g=FB();const ch=JSON.stringify(o)!==JSON.stringify(g.s||{})||g.le;g.s=o;g.t=Date.now();delete g.le;fbSv(g);if(ch&&!$('ly').innerHTML&&S.tab==='d')render()}
-  catch(e){const g=FB();if(g.rt||g.er){if(g.rt)g.le=1;fbSv(g)}if(!$('ly').innerHTML&&S.tab==='d')render()}
+    const [w,hr]=await Promise.all([fbMore(H,a,b,o),fbHr(H).catch(()=>null)]);
+    const g=FB();if(w)g.w=w;if(hr)g.hr=hr;g.n=N;const ch=JSON.stringify(o)!==JSON.stringify(g.s||{})||g.le;g.s=o;g.t=Date.now();delete g.le;fbSv(g);if(ch&&!$('ly').innerHTML&&(S.tab==='d'||S.tab==='hl'))render()}
+  catch(e){const g=FB();if(g.rt||g.er){if(g.rt)g.le=1;fbSv(g)}if(!$('ly').innerHTML&&(S.tab==='d'||S.tab==='hl'))render()}
   fbB=0;
 }
-function fbCard(){const f=FB();if(!f.rt&&!f.er)return '';
-  if(!f.rt)return `<div class="fcard a-up d3" id="fb"><div class="fh"><b>Fitbit</b></div><div class="emp" style="padding:2px 0 12px;text-align:left">Google asks you to sign in again to keep showing your sleep and steps.</div><button class="bt" data-a="fbo" style="margin:0 0 10px">Sign in again</button></div>`;
-  const s=f.s||{},n=new Date(),t=ds(n),T=s[t]||{},W=[];for(let i=6;i>=0;i--){const d=ds(add(n,-i));W.push([d,(s[d]||{}).sl||0])}
-  const wm=Math.max(1,...W.map(x=>x[1])),sv=W.filter(x=>x[1]);
-  let h=`<div class="fcard a-up d3" id="fb"><div class="fh"><b>Fitbit</b><button class="sml2" data-a="fbo">Setup</button></div><div class="fb2"><div><small>Sleep last night</small><b>${T.sl?smT(T.sl):'–'}</b></div><div><small>Steps today</small><b>${T.st!=null?T.st.toLocaleString('en-US'):'–'}</b></div></div>`;
-  h+=`<div class="smw">${W.map(([d,v])=>`<div class="${d===t?'t':''}"><u style="height:${Math.max(4,Math.round(v/wm*48))}px"></u><small>${DN[wd(pd(d))][0]}</small></div>`).join('')}</div>`;
-  return h+`<div class="smn">${f.le?'Couldn’t reach Fitbit just now':'Sleep, last 7 days'+(sv.length?': about '+smT(sv.reduce((q,x)=>q+x[1],0)/sv.length)+' a night':'')}</div></div>`;
+/* the rest of his Fitbit data. Each type is its own request; one that fails (no data, no permission yet) is skipped. */
+const fbDk=d=>d&&d.year?d.year+'-'+p2(d.month)+'-'+p2(d.day):'';
+const fbSk=/^(name|dataSource|civil|start|end|interval|sampleTime|date|metadata)/i;
+function fbM(p){for(const k in p)if(p[k]&&typeof p[k]==='object'&&!fbSk.test(k))return p[k];return null}
+/* a number from a Google record: the named field, else a field ending in Sum (all of them added up when all=1), else the first number */
+function fbN(m,k,all){if(!m)return null;if(k instanceof RegExp){const x=Object.keys(m).find(a=>k.test(a)&&m[a]!=null&&!isNaN(+m[a]));if(x)return +m[x]}else if(k&&m[k]!=null&&!isNaN(+m[k]))return +m[k];
+  const E=Object.entries(m).filter(([a,v])=>!fbSk.test(a)&&v!==''&&v!=null&&typeof v!=='object'&&typeof v!=='boolean'&&!isNaN(+v)),S2=E.filter(([a])=>/^sum|sum$/i.test(a));
+  if(S2.length)return all?S2.reduce((q,x)=>q+ +x[1],0):+(S2.find(([a])=>/total/i.test(a))||S2[0])[1];
+  if(E.length)return +E[0][1];
+  for(const a in m)if(m[a]&&typeof m[a]==='object'&&!fbSk.test(a)){const r=fbN(m[a],k,all);if(r!=null)return r}return null}
+async function fbMore(H,a,b,o){
+  const put=(d,k,v)=>{if(d&&v!=null&&!isNaN(v))(o[d]||(o[d]={}))[k]=v};
+  const get=u=>fetch(FBH+u,{headers:H}).then(fbJ);
+  const day=(t,k,f)=>{const x=t.replace(/-/g,'_');return get(t+'/dataPoints?pageSize=25&filter='+encodeURIComponent(`${x}.date >= "${ds(a)}" AND ${x}.date < "${ds(b)}"`))
+    .then(j=>(j.dataPoints||[]).forEach(p=>{const m=fbM(p);if(m)put(fbDk(m.date),k,f(m))}))};
+  const roll=(t,k,f)=>fetch(FBH+t+'/dataPoints:dailyRollUp',{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({range:{start:fbCv(a),end:fbCv(b)},windowSizeDays:1})}).then(fbJ)
+    .then(j=>(j.rollupDataPoints||[]).forEach(p=>{const m=fbM(p);if(m)put(fbDk(p.civilStartTime&&p.civilStartTime.date),k,f(m))}));
+  let w=null;const r=n=>n==null?null:Math.round(n*10)/10;
+  await Promise.allSettled([
+    day('daily-resting-heart-rate','rh',m=>fbN(m,'beatsPerMinute')),
+    day('daily-heart-rate-variability','hv',m=>r(fbN(m,'averageHeartRateVariabilityMilliseconds'))),
+    day('daily-oxygen-saturation','o2',m=>r(fbN(m,'averagePercentage'))),
+    day('daily-respiratory-rate','br',m=>r(fbN(m,'breathsPerMinute'))),
+    day('daily-sleep-temperature-derivations','tp',m=>m.nightlyTemperatureCelsius!=null&&m.baselineTemperatureCelsius!=null?Math.round((m.nightlyTemperatureCelsius-m.baselineTemperatureCelsius)*10)/10:null),
+    day('daily-vo2-max','vo',m=>r(fbN(m,'vo2Max'))),
+    roll('distance','di',m=>r(fbN(m)/1e6)),
+    roll('total-calories','ca',m=>Math.round(fbN(m))),
+    roll('active-zone-minutes','az',m=>Math.round(fbN(m,'',1))),
+    roll('floors','fl',m=>Math.round(fbN(m))),
+    roll('hydration-log','wa',m=>{const k=Object.keys(m).find(x=>/liter/i.test(x));return k?r(/milli/i.test(k)?m[k]/1000:+m[k]):null}),
+    get('exercise/dataPoints?pageSize=25&filter='+encodeURIComponent(`exercise.interval.civil_start_time >= "${ds(a)}" AND exercise.interval.civil_start_time < "${ds(b)}"`))
+      .then(j=>(j.dataPoints||[]).forEach(p=>{const x=p.exercise,i=x&&x.interval;if(!i||!i.startTime)return;const d=fbCd(i.startTime,i.startUtcOffset),D=o[d]||(o[d]={});
+        const nm=String(x.displayName||x.exerciseType||'Workout').toLowerCase().replace(/_/g,' ').replace(/^\w/,c=>c.toUpperCase());
+        (D.ex||(D.ex=[])).push([nm,Math.round((parseInt(x.activeDuration)||0)/60),fbHm(i.startTime,i.startUtcOffset)])})),
+    get('weight/dataPoints?pageSize=25&filter='+encodeURIComponent(`weight.sample_time.physical_time >= "${add(new Date(),-60).toISOString()}"`))
+      .then(j=>(j.dataPoints||[]).forEach(p=>{const x=p.weight,t=x&&x.sampleTime&&x.sampleTime.physicalTime;if(!t||!x.weightGrams)return;if(!w||t>w[1])w=[Math.round(x.weightGrams/100)/10,t]}))
+  ]);
+  for(const d in o)if(o[d].ex)o[d].ex.sort((p,q)=>p[2]<q[2]?-1:1);
+  return w;
+}
+/* hour by hour for the last 8 days, so a day can run from bedtime to bedtime (his rule: the day ends when he sleeps) */
+const fbPt=p=>{let t=Date.parse(p.startTime||p.physicalStartTime||(p.interval&&p.interval.startTime)||'');const c=p.civilStartTime;
+  if(isNaN(t)&&c&&c.date)t=new Date(c.date.year,c.date.month-1,c.date.day,(c.time&&c.time.hours)||0).getTime();return t};
+async function fbHr(H){
+  const z=new Date();z.setHours(0,0,0,0);const h0=add(z,-8).getTime(),e=new Date();e.setMinutes(0,0,0);const h1=e.getTime()+36e5,L=Math.round((h1-h0)/36e5),o={h0,L};
+  const one=(t,k,f)=>fetch(FBH+t+'/dataPoints:rollUp',{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({range:{startTime:new Date(h0).toISOString(),endTime:new Date(h1).toISOString()},windowSize:'3600s',pageSize:1000})})
+    .then(fbJ).then(j=>{const A=Array(L).fill(null);(j.rollupDataPoints||[]).forEach(p=>{const i=Math.round((fbPt(p)-h0)/36e5),m=fbM(p),v=m&&f(m);if(i>=0&&i<L&&v!=null&&!isNaN(v))A[i]=v});o[k]=A});
+  const r=await Promise.allSettled([one('steps','st',m=>fbN(m)),one('total-calories','ca',m=>fbN(m)),one('distance','di',m=>fbN(m)/1e6),one('active-zone-minutes','az',m=>fbN(m,'',1)),one('heart-rate','hb',m=>fbN(m,/avg/i))]);
+  return r.some(x=>x.status==='fulfilled')?o:null;
+}
+/* one day = from the bedtime before it to the next bedtime (midnight if Fitbit has no sleep; now for today) */
+function fbDay(d){const f=FB(),N=f.n||{},H=f.hr,nx=ds(add(pd(d),1)),td=d===ds(new Date());
+  const a=N[d]?N[d].b:pd(d).getTime(),fin=!!N[nx],b=fin?N[nx].b:td?Date.now():pd(nx).getTime(),o={a,b,fin,sl:fin?N[nx].a:null,rh:((f.s||{})[d]||{}).rh};
+  const sum=(A,avg)=>{if(!A)return null;let v=0,w=0;for(let i=0;i<A.length;i++){if(A[i]==null)continue;const h=H.h0+i*36e5,ov=Math.max(0,Math.min(b,h+36e5)-Math.max(a,h))/36e5;if(ov>0){v+=A[i]*ov;w+=ov}}return w?avg?v/w:v:null};
+  if(H){o.st=sum(H.st);o.ca=sum(H.ca);o.di=sum(H.di);o.az=sum(H.az);o.hb=sum(H.hb,1)}
+  else{const D=(f.s||{})[d]||{};o.st=D.st;o.ca=D.ca;o.di=D.di;o.az=D.az}
+  ['st','ca','az','hb'].forEach(k=>{if(o[k]!=null)o[k]=Math.round(o[k])});if(o.di!=null)o.di=Math.round(o.di*10)/10;
+  return o}
+/* home: a small Health card that opens the Health tab */
+function fbCard(){const f=FB();
+  if(!f.rt&&!f.er)return '';
+  if(!f.rt)return `<div class="fcard a-up d3" id="fb"><div class="fh"><b>Health</b></div><div class="emp" style="padding:2px 0 12px;text-align:left">Google signs you out every 7 days while your Google app is in testing. Sign in again to keep your Fitbit data coming.</div><button class="bt" data-a="fbgo" style="margin:0 0 10px">Sign in again</button></div>`;
+  const t=ds(new Date()),N=(f.n||{})[t],R=fbDay(t);
+  return `<div class="fcard a-up d3" id="fb"><button class="fh" data-tab="hl"><b>Health</b><span class="cn">Open ›</span></button><div class="fb2"><div><small>Sleep last night</small><b>${N?smT(N.a):((f.s||{})[t]||{}).sl?smT(f.s[t].sl):'–'}</b></div><div><small>Steps today</small><b>${R.st!=null?R.st.toLocaleString('en-US'):'–'}</b></div></div>${f.sc!==FBS?`<div class="smn">Sign in again in Health to add heart rate and more</div>`:f.le?`<div class="smn">Couldn’t reach Fitbit just now</div>`:''}<div style="height:8px"></div></div>`;
+}
+/* ---------- Health tab (Fitbit) ---------- */
+const FBG=480,STG={AWAKE:['Awake','aw'],RESTLESS:['Restlessness','rs'],REM:['REM','rm'],LIGHT:['Light','lt'],DEEP:['Deep','dp'],ASLEEP:['Asleep','lt']};
+const arH=m=>{m=Math.round(m);const h=Math.floor(m/60),n=m%60,hs=h===1?'ساعة':h===2?'ساعتين':h>=3&&h<=10?h+' ساعات':h+' ساعة',ns=n===1?'دقيقة':n===2?'دقيقتين':n+' دقيقة';return h?(n?(h===1||h===2?hs:hs)+' و'+ns:hs):ns};
+/* plain words about one night, by simple rules (general wellness, not medical advice) */
+function fbWhy(N,M2){const L=[],a=N.a||1,ef=N.i?Math.round(N.a/N.i*100):null;
+  L.push(`نمت ${arH(N.a)}، ${N.a>=FBG?'وهذا فوق هدفك (8 ساعات).':'ناقصك '+arH(FBG-N.a)+' على هدفك (8 ساعات).'}`);
+  if(M2.DEEP!=null){const p=Math.round(M2.DEEP/a*100);L.push(p<13?`النوم العميق كان قليل: ${p}٪ من نومك، والمعتاد تقريبا من 13 لين 23٪. في النوم العميق الجسم يرتاح ويصلح روحه.`:p<=23?`النوم العميق كان كويس: ${p}٪ من نومك، في المعدل المعتاد (13 لين 23٪). هذا النوم اللي يرتاح فيه الجسم.`:`النوم العميق كان عالي: ${p}٪ من نومك، فوق المعتاد، وهذا مش مشكلة.`)}
+  if(M2.REM!=null){const p=Math.round(M2.REM/a*100);L.push(p<18?`نوم الأحلام (REM) كان أقل من المعتاد: ${p}٪، والمعتاد تقريبا من 18 لين 25٪. في هذا النوم المخ يرتاح ويرتب الذاكرة.`:p<=25?`نوم الأحلام (REM) كان كويس: ${p}٪، في المعدل المعتاد. في هذا النوم المخ يرتاح ويرتب الذاكرة.`:`نوم الأحلام (REM) كان أكثر من المعتاد: ${p}٪، وهذا عادي بعد ليلة نوم طويلة.`)}
+  const aw=Math.round(M2.AWAKE||0),rs=N.w.length;
+  if(ef!=null)L.push(ef>=85?`صحيت ${rs?rs+' مرة قصيرة و':''}كنت صاحي ${aw} دقيقة بس، نومك كان مرتاح (الكفاءة ${ef}٪).`:`نومك كان متقطع شوية: صاحي ${aw} دقيقة${rs?' وتحركت أو صحيت '+rs+' مرة':''}، والكفاءة ${ef}٪ (الكويس من 85٪ وفوق).`);
+  return `<div class="hwhy" dir="rtl" lang="ar">${L.map(x=>`<p>${x}</p>`).join('')}<small>شرح عام على حسب أرقام الفيتبت، مش نصيحة طبية.</small></div>`}
+function vHealth(){const f=FB(),n=new Date(),t=ds(n),nf=v=>v.toLocaleString('en-US');
+  let h=`<div class="hhb a-up"><div><h1>Health</h1><div class="sb">Fitbit · ${DN[wd(n)]} ${n.getDate()} ${MN[n.getMonth()].slice(0,3)}</div></div></div>`;
+  if(!f.rt&&!f.er)return h+`<div class="fcard a-up"><div class="emp" style="text-align:left;padding:14px 0 10px">Connect your Fitbit to see your sleep, steps, calories, heart rate and more here.</div><button class="bt" data-a="fbo" style="margin:0 0 12px">Set up Fitbit</button></div>`;
+  if(!f.rt)h+=`<div class="fcard a-up"><div class="emp" style="text-align:left;padding:14px 0 10px">Google signs you out every 7 days while your Google app is in testing. Sign in again to keep your data coming.</div><button class="bt" data-a="fbgo" style="margin:0 0 12px">Sign in again</button></div>`;
+  else if(f.sc!==FBS)h+=`<div class="fcard a-up"><div class="emp" style="text-align:left;padding:14px 0 10px">Sign in again once so Mylio can also read your heart rate, oxygen, breathing and the rest.</div><button class="bt" data-a="fbgo" style="margin:0 0 12px">Sign in again</button></div>`;
+  const s=f.s||{},T=s[t]||{},Nn=f.n||{},R=fbDay(t),hb=f.hr&&f.hr.hb?(()=>{const A=f.hr.hb;for(let i=A.length-1;i>=Math.max(0,A.length-3);i--)if(A[i]!=null)return Math.round(A[i]);return null})():null;
+  let wz=0,wh=0;for(let i=0;i<7;i++){const v=(s[ds(add(n,-i))]||{}).az;if(v!=null){wz+=v;wh=1}}
+  /* today */
+  const st=R.st,pr=Math.min(1,(st||0)/10000),C=2*Math.PI*54,ln=Nn[t];
+  h+=`<div class="hto a-up d1"><div class="hring"><svg viewBox="0 0 128 128"><circle cx="64" cy="64" r="54"/><circle class="v" cx="64" cy="64" r="54" stroke-dasharray="${(C*pr).toFixed(1)} ${C.toFixed(1)}"/></svg><div><small>Steps</small><b>${st!=null?nf(st):'–'}</b><small>of 10,000</small></div></div><div class="hpl">`;
+  const pl=(l,v,c)=>`<div class="hp ${c}"><small>${l}</small><b>${v}</b></div>`;
+  h+=pl('Sleep',ln?smT(ln.a)+(ln.i?' · '+Math.round(ln.a/ln.i*100)+'%':''):'No data','s1')+pl('Cal burned',R.ca!=null?nf(R.ca):'No data','s2')+pl('Heart rate',hb!=null?hb+' bpm':T.rh!=null?T.rh+' bpm resting':'No data','s3')+pl('Zone minutes this week',wh?wz+' of 150':'No data','s4');
+  h+=`</div></div><div class="smn" style="margin:-2px 2px 12px">Today started when you went to bed${Nn[t]?' at '+t12s(hm(Nn[t].b)):''}.${f.le?' Couldn’t reach Fitbit just now.':''}</div>`;
+  /* sleep for one night */
+  const k=S.hn||t,N=Nn[k],kd=pd(k);
+  h+=`<div class="hsh"><button class="ar" data-hn="-1" aria-label="Night before">‹</button><b>${k===t?'Last night':'Night to '+DN[wd(kd)].slice(0,3)+', '+MN[kd.getMonth()].slice(0,3)+' '+kd.getDate()}</b><button class="ar" data-hn="1" aria-label="Next night" ${k>=t?'disabled':''}>›</button></div>`;
+  if(!N)h+=`<div class="fcard"><div class="emp" style="padding:14px 0">No sleep recorded for this night</div></div>`;
+  else{const ef=N.i?Math.round(N.a/N.i*100):null,M2={};N.s.forEach(([ty,a,b])=>M2[ty]=(M2[ty]||0)+(b-a)/6e4);
+    const stg=N.s.some(x=>x[0]==='DEEP'||x[0]==='REM'),rows=stg?['AWAKE','RESTLESS','REM','LIGHT','DEEP']:[...new Set(N.s.map(x=>x[0]).concat(N.w.length?['RESTLESS']:[]))];
+    const rm=N.w.reduce((q,[a,b])=>q+(b-a)/6e4,0),sp=N.e-N.b||1,pos=(a,b)=>`left:${((a-N.b)/sp*100).toFixed(2)}%;width:max(2px,${((b-a)/sp*100).toFixed(2)}%)`;
+    h+=`<div class="h2c"><div class="fcard"><small>Sleep efficiency</small><b>${ef!=null?ef+'%':'–'}</b>${ef!=null?`<span class="pp ${ef>=85?'g':ef>=75?'y':''}">${ef>=85?'Good':ef>=75?'Fair':'Low'}</span>`:''}</div><div class="fcard"><small>Sleep summary</small><b>${smT(N.a)}</b><span class="pp ${N.a>=FBG?'g':''}">${N.a>=FBG?'Goal met':'Goal 8h'}</span></div></div>`;
+    h+=`<div class="fcard hst">`+rows.map(ty=>{const [lb,c]=STG[ty]||[ty[0]+ty.slice(1).toLowerCase(),'lt'],mn=ty==='RESTLESS'?rm:(M2[ty]||0),seg=ty==='RESTLESS'?N.w.map(([a,b])=>[a,b]):N.s.filter(x=>x[0]===ty).map(x=>[x[1],x[2]]);
+      return `<div class="hsr"><div>${lb} · ${mn>=60?smT(mn):Math.round(mn)+' min'}</div><div class="htr">${seg.map(([a,b])=>`<i class="${c}" style="${pos(a,b)}"></i>`).join('')}</div></div>`}).join('');
+    h+=`<div class="htm"><div><b>${t12s(hm(N.b))}</b><small>Time you got to bed</small></div><div><b>${t12s(hm((N.b+N.e)/2))}</b></div><div><b>${t12s(hm(N.e))}</b><small>Time out of bed</small></div></div></div>`;
+    h+=fbWhy(N,M2)}
+  /* body */
+  const lt=k2=>{for(let i=0;i<7;i++){const v=(s[ds(add(n,-i))]||{})[k2];if(v!=null)return v}return null};
+  const G=[['Resting heart rate',lt('rh'),v=>v+' bpm'],['Heart rate variability',lt('hv'),v=>v+' ms'],['Blood oxygen',lt('o2'),v=>v+'%'],['Breathing rate',lt('br'),v=>v+' /min'],
+    ['Skin temperature',lt('tp'),v=>(v>0?'+':'')+v+'°C'],['Cardio fitness',lt('vo'),v=>v+' VO2 max'],['Weight',f.w&&f.w[0],v=>v+' kg'],['Water today',T.wa,v=>v+' L']];
+  h+=`<div class="sec"><b>Body</b></div><div class="fcard"><div class="fb3">${G.map(([l,v,fm])=>`<div><small>${l}</small><b>${v!=null?fm(v):'No data'}</b></div>`).join('')}</div></div>`;
+  /* daily reports */
+  h+=`<div class="sec"><b>Daily reports</b></div><div class="fcard hdr">`;
+  for(let i=0;i<7;i++){const d=ds(add(n,-i)),x=fbDay(d),dd=pd(d),op=S.hd===d,ex=(s[d]||{}).ex||[];
+    const sm=[x.ca!=null?nf(x.ca)+' cal':'',x.st!=null?nf(x.st)+' steps':''].filter(Boolean).join(' · ')||'No data';
+    h+=`<button class="hdd" data-hd="${d}"><b>${i?DN[wd(dd)].slice(0,3)+', '+MN[dd.getMonth()].slice(0,3)+' '+dd.getDate():'Today, so far'}</b><span>${sm}</span>${CHV(op)}</button>`;
+    if(op){const rw=(l,v)=>`<div><span>${l}</span><b>${v!=null&&v!==''?v:'No data'}</b></div>`;
+      h+=`<div class="hdx">${rw('Day',t12s(hm(x.a))+' to '+(x.fin?t12s(hm(x.b)):i?'midnight':'now'))}${rw('Calories burned',x.ca!=null?nf(x.ca)+' cal':null)}${rw('Steps',x.st!=null?nf(x.st):null)}${rw('Distance',x.di!=null?x.di+' km':null)}${rw('Zone minutes',x.az!=null?x.az+' min':null)}${rw('Average heart rate',x.hb!=null?x.hb+' bpm':null)}${rw('Resting heart rate',x.rh!=null?x.rh+' bpm':null)}${rw('Sleep after',x.sl!=null?smT(x.sl):null)}${rw('Workouts',ex.map(([nm,m])=>esc(nm)+' '+m+' min').join(', '))}</div>`}}
+  return h+`</div><div style="height:120px"></div>`;
 }
 function fbSheet(){const f=FB();
   let h=`<div class="bk" data-a="x"><div class="sh"><h3>Fitbit</h3>`;
-  if(f.rt)h+=`<div class="note">Connected. Mylio reads your sleep and steps when you open it, every 30 minutes at most.</div><button class="bt" data-a="fbup">Update now</button><button class="gh r" data-a="fbdc">${S.fbx?'Sure? Disconnect':'Disconnect'}</button>`;
+  if(f.rt)h+=`<div class="note">Connected. Mylio reads your sleep, steps, heart rate and the rest of your Fitbit data when you open it, every 30 minutes at most.</div><button class="bt" data-a="fbup">Update now</button><button class="gh r" data-a="fbdc">${S.fbx?'Sure? Disconnect':'Disconnect'}</button>`;
   else h+=`<div class="note">Fitbit shares your data through Google. Make your own Google app once, then paste its two codes here. They stay on this phone.</div>`
     +`<label class="lb">Link to add in Google as the redirect</label><div class="smi"><input class="in" readonly value="${esc(fbRd())}"><button class="bt" data-a="fbcr">Copy</button></div>`
     +`<label class="lb" for="fbi">Client ID</label><input id="fbi" class="in" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(f.ci||'')}">`
@@ -1139,6 +1265,8 @@ document.addEventListener('click',e=>{
   const pq=t.closest('[data-plc]');if(pq){const a=(SM().pl||[])[+pq.dataset.plc.slice(0,-1)];if(a==null)return;cpU(smUrl('@'+a,pq.dataset.plc.slice(-1)),pq);return}
   const px=t.closest('[data-plx]');if(px){const i=+px.dataset.plx;if(S.plx!==i){S.plx=i;plSheet();return}S.plx=null;SM().pl.splice(i,1);save();plSheet();render();return}
   const sx=t.closest('[data-smx]');if(sx){const i=+sx.dataset.smx;if(S.smx!==i){S.smx=i;smSheet();return}S.smx=null;SM().ap.splice(i,1);save();smSheet();render();return}
+  const hn=t.closest('[data-hn]');if(hn){const td=ds(new Date()),k=ds(add(pd(S.hn||td),+hn.dataset.hn));S.hn=k>=td?null:k;render();return}
+  const hd=t.closest('[data-hd]');if(hd){S.hd=S.hd===hd.dataset.hd?null:hd.dataset.hd;render();return}
   const it=t.closest('[data-it]');if(it){S.del=0;det(it.dataset.it,it.dataset.on);return}
   const nw=t.closest('[data-new]');if(nw){newF('t',nw.dataset.new);return}
   if(S.f){
