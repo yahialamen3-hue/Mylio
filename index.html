@@ -271,7 +271,13 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .ar{width:32px;height:32px;border-radius:16px;background:#fff;color:var(--ink);display:grid;place-items:center}.ar svg{width:16px;height:16px}
 .lk4{font-size:14px;color:var(--ink);font-weight:600}
 /* English, left to right, matched to his image */
-html,body{background:#f7f4ee;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:-.1px}
+@font-face{font-family:'Josefin Sans';font-weight:200 600;font-display:swap;src:url(fonts/josefin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Mylio Script';font-display:swap;src:url(fonts/script.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:100 300;font-display:swap;src:url(fonts/plexar-300.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:400;font-display:swap;src:url(fonts/plexar-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:500 900;font-display:swap;src:url(fonts/plexar-600.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+html,body{background:#f7f4ee;font-family:'Josefin Sans','IBM Plex Sans Arabic',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:-.1px}
+button,input,textarea,select{font-family:inherit}
 #app{padding-left:20px;padding-right:20px}
 .tx div,.tx small,.pj b,.gc2 b,.rt b,.rt small,.pi,.mc i,.fr .tx div,.lk4,.sh h3,.gr1 .u,.kv b{unicode-bidi:plaintext;text-align:left}
 .kv b,.lk4{text-align:right}
@@ -373,6 +379,7 @@ body.settled .mini{animation:none}
 .fnv .plus{width:54px;height:54px;border-radius:27px;color:var(--dark);background:linear-gradient(150deg,#fff,#e6e0d4);box-shadow:0 0 0 3px rgba(47,46,43,.06),0 6px 16px rgba(0,0,0,.22)}
 .fnv .plus svg{width:24px;height:24px;stroke-width:2.4}
 .fnv button:active{transform:scale(.92)}
+.adl{font-size:13px;font-weight:600;color:var(--ink);background:var(--chip);border-radius:14px;padding:5px 11px;margin-left:4px}
 /* the other pages get the same header, cards and sheets */
 .bk3{display:none}
 .t2{font-size:26px;font-weight:800;letter-spacing:-.4px;margin:2px 0 4px}
@@ -437,16 +444,18 @@ body.settled .mini{animation:none}
 .dsr i{flex:1;height:1px;background:var(--line)}.dsr u{flex:none;width:11px;height:11px;border-radius:50%;background:var(--dark)}
 .dsr.dn .dtn{text-decoration:line-through;opacity:.5}
 .hto{display:flex;gap:12px;margin-bottom:10px}.hring{position:relative;width:46%;flex:none;align-self:center}.hring svg{display:block;width:100%;transform:rotate(90deg)}
-.hring circle{fill:none;stroke:var(--chip);stroke-width:13}.hring circle.v{stroke:var(--navy);stroke-linecap:round}
+.hring circle{fill:none;stroke:#e9e3d7;stroke-width:12}.hring circle.v{stroke-width:12;stroke-linecap:round;filter:drop-shadow(0 2px 3px rgba(47,46,43,.18))}
 .hring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.hring b{font-size:26px;font-weight:700;letter-spacing:-.5px}.hring small{font-size:12px;color:var(--sub)}
-.hpl{flex:1;display:flex;flex-direction:column;gap:8px}.hp{border-radius:18px;padding:9px 14px;background:var(--card)}.hp small{display:block;font-size:12px;color:var(--sub)}.hp b{font-size:18px;font-weight:700}
-.hp.s1{background:var(--lav)}.hp.s2{background:var(--grn)}.hp.s4{background:var(--yel)}
+.hpl{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}.hp{display:flex;align-items:center;gap:10px;border-radius:22px;padding:8px 12px 8px 8px;background:var(--card)}
+.hp i{flex:none;width:36px;height:36px;border-radius:18px;display:grid;place-items:center;background:rgba(47,46,43,.08)}.hp i svg{width:18px;height:18px;fill:currentColor;stroke:none;opacity:.8}
+.hp>div{min-width:0}.hp small{display:block;font-size:11.5px;color:#6f695f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hp b{display:block;font-size:17px;font-weight:700;letter-spacing:-.3px;white-space:nowrap}
+.hp.s1{background:linear-gradient(135deg,#e6def2,#d6cbe8)}.hp.s2{background:linear-gradient(135deg,#dcebd2,#c9dfbb)}.hp.s3{background:linear-gradient(135deg,#f6e3dc,#efd2c7)}.hp.s4{background:linear-gradient(135deg,#f9e7a8,#f3d77f)}
 .hsh{display:flex;align-items:center;justify-content:space-between;margin:14px 2px 8px}.hsh b{font-size:17px}.hsh .ar{width:34px;height:34px;border-radius:17px;background:var(--chip);font-size:18px}.hsh .ar:disabled{opacity:.3}
 .h2c{display:grid;grid-template-columns:1fr 1fr;gap:10px}.h2c .fcard{padding:12px 14px;margin:0 0 10px}.h2c small{display:block;color:var(--sub);font-size:12.5px}.h2c b{display:block;font-size:28px;font-weight:700;letter-spacing:-.5px;margin:2px 0 6px}
-.hst{padding:12px 14px}.hsr{margin-bottom:10px}.hsr>div:first-child{font-size:14px;font-weight:600;margin-bottom:5px}.htr{position:relative;height:22px;border-radius:11px;background:var(--chip);overflow:hidden}
-.htr i{position:absolute;top:0;bottom:0;border-radius:4px}.htr .aw{background:var(--red)}.htr .rs{background:var(--amber);top:4px;bottom:4px}.htr .rm{background:#9d8ec2}.htr .lt{background:#b9b0a0}.htr .dp{background:var(--navy)}
+.hst{padding:14px 16px}.hsr{margin-bottom:12px}.hsr>div:first-child{font-size:14px;font-weight:600;margin-bottom:6px}.htr{position:relative;height:26px;border-radius:13px;background:#efe9de;overflow:hidden}
+.htr i{position:absolute;top:3px;bottom:3px;border-radius:8px}.htr .aw{background:linear-gradient(#e08d7f,#c9685a)}.htr .rs{background:var(--amber);top:5px;bottom:5px;border-radius:2px}.htr .rm{background:linear-gradient(#bcaee0,#9a89c6)}.htr .lt{background:linear-gradient(#cfc5b2,#b3a890)}.htr .dp{background:linear-gradient(#5a5650,#2f2e2b)}
 .htm{display:flex;justify-content:space-between;margin-top:6px;font-size:13px}.htm div:last-child{text-align:right}.htm small{display:block;color:var(--sub);font-size:11.5px}
-.hwhy{background:var(--card);border-radius:18px;padding:12px 14px;margin:0 0 10px;font-size:14.5px;line-height:1.6}.hwhy p{margin:0 0 6px}.hwhy small{color:var(--sub);font-size:11.5px}
+.hwhy{font-family:'IBM Plex Sans Arabic',-apple-system,sans-serif;background:var(--card);border-radius:18px;padding:12px 14px;margin:0 0 10px;font-size:14.5px;line-height:1.6}.hwhy p{margin:0 0 6px}.hwhy small{color:var(--sub);font-size:11.5px}
 .hdr{padding:4px 14px}.hdd{display:flex;align-items:center;gap:8px;width:100%;padding:11px 0;border-bottom:1px solid var(--line);text-align:left;color:var(--ink)}.hdd b{flex:none;font-weight:600}.hdd span{flex:1;text-align:right;color:var(--sub);font-size:13px}
 .hdx{padding:6px 0 10px;border-bottom:1px solid var(--line)}.hdx div{display:flex;justify-content:space-between;padding:4px 0;font-size:14px}.hdx span{color:var(--sub)}.hdx b{font-weight:600;text-align:right}
 .fb3{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;padding:12px 0 10px;border-top:1px solid var(--line);margin-top:8px}.fb3 small,.fb4 small{display:block;color:var(--sub);font-size:12px}.fb3 b{font-size:18px;font-weight:700}
@@ -458,11 +467,73 @@ body.settled .mini{animation:none}
 .cpb{background:var(--card);border-radius:10px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--ink)}
 .smk .in{font-size:12px;padding:6px 8px;margin:0}
 .stp{padding-left:20px;margin:6px 0 12px;font-size:14px;line-height:1.55}.stp li{margin:5px 0}
+
+/* Mylio · simple: thin type, open space, no heavy cards (his Pinterest picture, Jan 2) */
+:root{--bg:#f6f4ef;--card:transparent;--ink:#2b2a27;--sub:#9a948a;--line:#e6e1d8;--dark:#2b2a27}
+html,body{background:var(--bg);font-weight:300;letter-spacing:.1px}
+b,strong,h1,h2,h3{font-weight:400}
+#app{padding:calc(env(safe-area-inset-top) + 10px) 24px calc(env(safe-area-inset-bottom) + 96px)}
+.top4{display:flex;justify-content:space-between;align-items:center;min-height:36px;font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--sub)}
+.av4{width:32px;height:32px;border-radius:16px;border:1px solid #cfc9be;color:var(--ink);display:grid;place-items:center;font-size:14px;font-weight:300;letter-spacing:0}.av4 svg{width:16px;height:16px;stroke-width:1.4}
+.scr,.t2,.dst{font-family:'Mylio Script','IBM Plex Sans Arabic',cursive!important;font-weight:400!important;font-size:58px!important;line-height:1!important;letter-spacing:0!important;text-align:center;margin:6px 0 22px!important;color:var(--ink)}
+.dst i{font-style:normal}.dsd{font-family:inherit;text-align:center;letter-spacing:1.4px;text-transform:uppercase;font-size:12px}
+.sc4{margin:0 0 30px}
+.lb4{display:flex;align-items:baseline;gap:10px;padding:0 0 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.lb4 b{flex:1;font-size:12.5px;font-weight:400;letter-spacing:2px;text-transform:uppercase;color:var(--ink)}
+.lb4 .cn{font-size:13px;color:var(--sub)}
+.adl{font-size:13px;font-weight:400;color:var(--ink);background:none;border-radius:0;padding:0;margin:0;letter-spacing:.3px}
+.sc4 .emp,.fcard .emp{padding:14px 0 4px;text-align:left;color:var(--sub);font-size:14.5px}
+.lk5{display:block;width:100%;text-decoration:underline;text-underline-offset:3px}
+.fb2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 0 2px}
+.fb2 small{display:block;font-size:11.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--sub)}.fb2 b{display:block;font-size:22px;font-weight:300;margin-top:4px}
+.smn{font-size:13px;color:var(--sub);margin-top:8px}
+.tk3{padding:10px 0;border:0!important;gap:14px}.tk3 .tx div{font-size:16px;font-weight:300}.tk3 .tx small{font-size:12.5px;color:var(--sub)}
+.tk3.dn .tx div{text-decoration:line-through;color:var(--sub)}
+.rc{width:20px;height:20px;border-radius:10px;border:1px solid #a9a397;background:none}.rc.on{background:var(--ink);border-color:var(--ink)}.rc svg{width:11px;height:11px;stroke:#fff}
+.prl{display:flex;gap:8px;font-size:11.5px;font-weight:400;letter-spacing:2px;text-transform:uppercase;color:var(--sub);margin:16px 0 2px}.prl span{letter-spacing:0}
+.tl4{position:relative;padding:8px 0 0}
+.tl4:before{content:"";position:absolute;left:66px;top:8px;bottom:0;width:1px;background:var(--ink)}
+.tr4{display:flex;align-items:center;min-height:50px}
+.dt4{flex:none;width:66px;font-size:14px;letter-spacing:.6px;color:var(--ink)}
+.pl4{margin-left:18px;padding:9px 14px;border-radius:13px;font-size:15px;font-weight:300;text-align:left;color:var(--ink);background:#eeeae2;unicode-bidi:plaintext}
+.pl4 i{font-style:normal}.pl4.c-h{background:#f1e4e1}.pl4.c-w{background:#e4e2ea}
+.pl4.dn{text-decoration:line-through;color:var(--sub);background:none;padding-left:0}.pl4.lt{box-shadow:inset 0 0 0 1px #d9a79c}
+/* bottom bar: thin and quiet */
+.fnv{left:0;right:0;transform:none;bottom:0;justify-content:center;gap:0;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.fnv .np{display:contents}
+.fnv button,.fnv .np button,.fnv .cb{width:auto;flex:1;max-width:84px;height:44px;border:0!important;background:none!important;box-shadow:none!important;color:var(--sub);opacity:1!important;border-radius:0}
+.fnv button.on,.fnv .np button.on,.fnv .cb.on{color:var(--ink)}
+.fnv svg{width:22px;height:22px;stroke-width:1.4}
+/* other pages follow the same quiet style */
+.kv,.rt,.tm2,.cmp,.fr,.card,.tl,.hl,.gc2,.fcard{background:none!important;box-shadow:none!important;border-radius:0!important;border:0!important;border-bottom:1px solid var(--line)!important;padding-left:0!important;padding-right:0!important}
+.sec b{font-size:12px;font-weight:400;letter-spacing:2px;text-transform:uppercase;color:var(--sub)}
+.hy,.sm2,.bank{background:none!important;color:var(--ink)!important;box-shadow:none!important;border:1px solid var(--line)!important}
+.sh{background:#fbfaf7;border-radius:22px 22px 0 0}
+.bt{background:var(--ink);border-radius:24px;font-weight:400;letter-spacing:.4px}
+.in{background:#fff;border:1px solid var(--line);border-radius:12px}
+.toast{background:var(--ink);border-radius:20px;font-weight:400}
+.slg{text-align:center;margin:40px 0 10px;color:var(--sub)}.slg b{display:block;font-family:'Mylio Script',cursive;font-size:44px;color:var(--ink);font-weight:400}
+.slg span,.slg i{display:block;font-family:'IBM Plex Sans Arabic',sans-serif;font-style:normal}.slg span{font-size:15px;color:var(--ink);font-weight:400;margin-top:2px}.slg i{font-size:13px;font-weight:300;margin-top:4px}
+/* Health: thin ring, flat soft pills */
+.hring circle{stroke:#e6e1d8;stroke-width:5}.hring circle.v{stroke:var(--ink);stroke-width:5;filter:none}
+.hring b{font-size:28px;font-weight:300}.hring small{letter-spacing:1px;text-transform:uppercase;font-size:10.5px}
+.hp{background:#eeeae2!important;border-radius:16px;padding:8px 12px 8px 8px}.hp.s1{background:#e8e3ef!important}.hp.s2{background:#e3ecdd!important}.hp.s3{background:#f1e4e1!important}.hp.s4{background:#f3ead0!important}
+.hp i{background:rgba(255,255,255,.6);width:32px;height:32px}.hp i svg{width:15px;height:15px;opacity:.65}
+.hp small{letter-spacing:.8px;text-transform:uppercase;font-size:10.5px;color:var(--sub)}.hp b{font-weight:400;font-size:17px}
+.htr{height:20px;border-radius:10px;background:#ece7de}.htr i{top:5px;bottom:5px;border-radius:5px}
+.htr .aw{background:#d99a8e}.htr .rm{background:#b7abd6}.htr .lt{background:#cbc2b2}.htr .dp{background:#4a4743}
+/* opening: name, word, slogan, then gone */
+#spl{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:opacity .45s}
+#spl b{font-family:'Mylio Script',cursive;font-weight:400;font-size:72px;line-height:1.1;color:var(--ink)}
+#spl span{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:17px;color:var(--ink)}#spl i{font-family:'IBM Plex Sans Arabic',sans-serif;font-style:normal;font-weight:300;font-size:14px;color:var(--sub);margin-top:4px}
+#spl.go{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="nv"></div>
+<div id="spl" onclick="this.classList.add('go')"><b>Mylio</b><span>بسيط</span><i>العبقرية في التبسيط</i></div>
+<script>setTimeout(()=>{const e=document.getElementById('spl');if(e){e.classList.add('go');setTimeout(()=>e.remove(),500)}},900)</script>
 <div id="ly"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -537,7 +608,7 @@ function render(){
 function navSync(){
   const v=$('nv');
   const nb=(k,l,i,c)=>`<button${c?' class="'+c+'"':''} data-tab="${k}" aria-label="${l}">${IC[i]}</button>`;
-  if(!v.firstChild)v.innerHTML=`<nav class="fnv">${nb('s','Settings','gr','cb')}<div class="np">${nb('h','Tasks','d')}${nb('d','Home','hm')}${nb('m','Calendar','m')}${nb('hl','Health','ht')}</div><button class="plus" data-a="qa" aria-label="Add">${IC.pl}</button></nav>`;
+  if(!v.firstChild)v.innerHTML=`<nav class="fnv">${nb('s','Settings','gr','cb')}<div class="np">${nb('h','Tasks','d')}${nb('d','Home','hm')}${nb('m','Calendar','m')}${nb('hl','Health','ht')}</div></nav>`;
   const o=S.tab==='f'?'d':S.tab;
   v.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===o));
   v.classList.toggle('hm',S.tab==='d');
@@ -596,25 +667,20 @@ const PJ=()=>M.pj||(M.pj=[]);
 const pjPill=p=>p>=100?'<span class="pp g">Done</span>':p>0?`<span class="pp">${p}%</span>`:'<span class="pp y">In progress</span>';
 const CHV=o=>`<svg class="chv" viewBox="0 0 24 24" style="transform:rotate(${o?180:0}deg)"><path d="M6 9l6 6 6-6"/></svg>`;
 function vToday(){
-  const n0=new Date(),t=ds(n0),T=todayTasks(t),E=on(t).filter(x=>x.k!=='t'),hr=n0.getHours();
-  const me=meGet(),nm=me&&me.name?me.name.trim().split(/\s+/)[0]:'',hi=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
-  const bd=window.Notification&&Notification.permission==='default'&&M.it.some(x=>x.r);
-  const c=me&&me.name?[...me.name.trim()][0]:'',tn=T.filter(x=>x.ok).length,pn=prN(t),H=HB(),hn=H.filter(h=>hOk(h,t)).length,p=dayPct(t);
-  const st=add(n0,-wd(n0)),W=wkTasks(st),wn=W.filter(x=>x.ok).length,po=prD(t);
-  let h=`<div class="hhb a-up"><div><h1>${nm?hi+', <span class="u">'+esc(nm)+'</span>':hi}</h1><div class="sb">Mylio · ${DN[wd(n0)]} ${n0.getDate()} ${MN[n0.getMonth()].slice(0,3)}</div></div><div class="hb"><button class="icon" data-a="bell" aria-label="Coming up">${IC.bl}${bd?'<i class="bd"></i>':''}</button><button class="icon av3" data-tab="s" aria-label="Settings">${c?esc(c):IC.us}</button></div></div>`;
-  h+=`<div class="bank a-up d1"><div class="bt1"><span>${IC.cl}Today</span><i class="chip2">${n0.getDate()}</i></div><div class="big" id="pbig" data-v="${p}">${p}<span class="cur">%</span></div>`;
-  h+=`<div class="minis"><button class="mini" data-go="tk"><span>Tasks</span><b>${tn}/${T.length}</b></button><button class="mini" data-go="pr"><span>Prayers</span><b>${pn}/${PRY.length}</b></button><button class="mini" data-tab="h"><span>Habits</span><b>${hn}/${H.length}</b></button></div>`;
-  h+=`<div class="bkn"><div><span>This week</span><b>${W.length?wn+' / '+W.length+' tasks':'No tasks yet'}</b></div><i><u style="width:${W.length?Math.round(wn/W.length*100):0}%"></u></i></div></div>`;
-  h+=`<div class="fcard a-up d2" id="tk"><div class="fh"><b>Today’s Tasks</b><span class="cn">${tn+pn} of ${T.length+PRY.length}</span></div>`;
-  h+=T.map(x=>{
-    const sub=!x.rp&&x.d&&x.d<t&&!x.ok?`<span class="cl">from ${dLab(x.d)}</span>`:x.s?'('+t12(x.s)+')':'';
-    return `<div class="tk3 ${x.ok?'dn':''}"><button class="rc ${x.ok?'on':''}" data-ck="${x.id}" data-cd="${t}" aria-label="Done">${x.ok?IC.ok:''}</button><button class="tx" data-it="${x.id}" data-on=""><div>${esc(x.ti)}</div>${sub?`<small>${sub}</small>`:''}</button></div>`}).join('')
-    ||`<div class="emp">No tasks yet. Add one with +</div>`;
-  h+=`<div class="prl" id="pr">Prayers &amp; adhkar</div>`+PRY.map(([k,l])=>`<div class="tk3 pry ${po[k]?'dn':''}"><button class="rc ${po[k]?'on':''}" data-pr="${k}" aria-label="${l} done">${po[k]?IC.ok:''}</button><button class="tx" data-pr="${k}"><div>${l}</div></button></div>`).join('')+`</div>`;
-  h+=smCard()+fbCard();
-  if(E.length)h+=`<div class="fcard a-up d3"><div class="fh"><b>Today’s Schedule</b></div>${E.map(x=>blk(x,t)).join('')}</div>`;
-  const P=PJ();
-  h+=`<div class="fcard a-up d3"><button class="fh" data-a="pjo"><b>Current Projects</b><span class="cn">${P.length||''}</span>${CHV(S.pjo)}</button>${S.pjo?`<div data-ob="p"><div class="pjs">${P.map(p=>`<button class="pj" data-pj="${p.id}"><b>${esc(p.ti)}</b>${pjPill(+p.p||0)}</button>`).join('')}<button class="pj e" data-a="pjnew"><b>+</b><small>New project</small></button></div><button class="lk3" data-tab="f">Team ›</button></div>`:''}</div>`;
+  const n0=new Date(),t=ds(n0),T=todayTasks(t),me=meGet(),c=me&&me.name?[...me.name.trim()][0]:'',tn=T.filter(x=>x.ok).length,pn=prN(t),po=prD(t);
+  let h=`<div class="top4 a-up"><span>${DN[wd(n0)].slice(0,3)} ${n0.getDate()} ${MN[n0.getMonth()].slice(0,3)}</span><button class="av4" data-tab="s" aria-label="Settings">${c?esc(c):IC.us}</button></div><h1 class="scr a-up">Today</h1>`;
+  h+=fbCard();
+  const row=x=>`<div class="tk3 ${x.ok?'dn':''}"><button class="rc ${x.ok?'on':''}" data-ck="${x.id}" data-cd="${t}" aria-label="Done">${x.ok?IC.ok:''}</button><button class="tx" data-it="${x.id}" data-on=""><div>${esc(x.ti)}</div>${!x.rp&&x.d&&x.d<t&&!x.ok?`<small>from ${dLab(x.d)}</small>`:x.s?`<small>${t12(x.s)}</small>`:''}</button></div>`;
+  // this month: one-off tasks with a date in this month, on a thin timeline
+  const m0=t.slice(0,8),L=M.it.filter(x=>x.k==='t'&&!x.rp&&x.d&&x.d.startsWith(m0)&&x.d!==t).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:(a.s?mins(a.s):1e4)-(b.s?mins(b.s):1e4));
+  h+=`<section class="sc4 a-up d1" id="mo"><div class="lb4"><b>This month</b><span class="cn">${L.filter(x=>x.ok).length}/${L.length}</span><button class="adl" data-new="${t}">+ Add</button></div>`;
+  if(!L.length)h+=`<div class="emp">Nothing planned for ${MN[n0.getMonth()]} yet</div>`;
+  else{let pv='';h+=`<div class="tl4">`+L.map(x=>{const d=pd(x.d),lab=x.d===pv?'':MN[d.getMonth()].slice(0,3).toUpperCase()+' '+d.getDate();pv=x.d;
+    return `<div class="tr4"><span class="dt4">${lab}</span><button class="pl4 c-${cgOf(x)} ${x.ok?'dn':''} ${x.d<t&&!x.ok?'lt':''}" data-it="${x.id}" data-on="${x.d}">${x.s?`<i>${t12(x.s)}</i> `:''}${esc(x.ti)}</button></div>`}).join('')+`</div>`}
+  h+=`</section>`;
+  h+=`<section class="sc4 a-up d2" id="tk"><div class="lb4"><b>Daily tasks</b><span class="cn">${tn}/${T.length}</span><button class="adl" data-new="${t}">+ Add</button></div>`;
+  h+=T.map(row).join('')||`<div class="emp">No tasks today</div>`;
+  h+=`<div class="prl" id="pr">Prayers <span>${pn}/${PRY.length}</span></div>`+PRY.map(([k,l])=>`<div class="tk3 pry ${po[k]?'dn':''}"><button class="rc ${po[k]?'on':''}" data-pr="${k}" aria-label="${l} done">${po[k]?IC.ok:''}</button><button class="tx" data-pr="${k}"><div>${l}</div></button></div>`).join('')+`</section>`;
   return h;
 }
 /* the bell: what's still to come today and tomorrow */
@@ -781,7 +847,9 @@ function vSet(){
   h+=`<div class="sec"><b>Fitbit</b></div><div class="kv"><div><span>${FB().rt?'Connected':'Sleep and steps'}</span><button class="lk" data-a="fbo">${FB().rt?'View':'Set up'}</button></div></div>`;
   h+=`<div class="sec"><b>Places</b></div><div class="kv"><div><span>${(M.sm&&M.sm.pl||[]).length?'Places: '+M.sm.pl.length:'Arrive and leave times'}</span><button class="lk" data-a="plo">${(M.sm&&M.sm.pl||[]).length?'View':'Set up'}</button></div></div>`;
   h+=`<div class="sec"><b>Add a past day</b></div><div class="kv"><div><span>Paste the text Claude gave you</span><button class="lk" data-a="pdo">Paste</button></div></div>`;
+  h+=`<div class="sec"><b>Social media</b></div><div class="kv"><div><span>Time on your apps</span><button class="lk" data-a="sms">${(M.sm&&M.sm.ap||[]).length?'View':'Set up'}</button></div></div>`;
   h+=`<div class="sec"><b>Finora</b></div><div class="kv"><div><span>${M.ln?'Linked with Finora':'Link with Finora'}</span><button class="lk" data-a="lnk">${M.ln?'View':'Link'}</button></div></div>`;
+  h+=`<div class="slg"><b>Mylio</b><span>بسيط</span><i>العبقرية في التبسيط</i></div>`;
   return h;
 }
 function meSheet(){
@@ -1154,10 +1222,11 @@ function fbDay(d){const f=FB(),N=f.n||{},H=f.hr,nx=ds(add(pd(d),1)),td=d===ds(ne
   return o}
 /* home: a small Health card that opens the Health tab */
 function fbCard(){const f=FB();
-  if(!f.rt&&!f.er)return '';
-  if(!f.rt)return `<div class="fcard a-up d3" id="fb"><div class="fh"><b>Health</b></div><div class="emp" style="padding:2px 0 12px;text-align:left">Google signs you out every 7 days while your Google app is in testing. Sign in again to keep your Fitbit data coming.</div><button class="bt" data-a="fbgo" style="margin:0 0 10px">Sign in again</button></div>`;
-  const t=ds(new Date()),N=(f.n||{})[t],R=fbDay(t);
-  return `<div class="fcard a-up d3" id="fb"><button class="fh" data-tab="hl"><b>Health</b><span class="cn">Open ›</span></button><div class="fb2"><div><small>Sleep last night</small><b>${N?smT(N.a):((f.s||{})[t]||{}).sl?smT(f.s[t].sl):'–'}</b></div><div><small>Steps today</small><b>${R.st!=null?R.st.toLocaleString('en-US'):'–'}</b></div></div>${f.sc!==FBS?`<div class="smn">Sign in again in Health to add heart rate and more</div>`:f.le?`<div class="smn">Couldn’t reach Fitbit just now</div>`:''}<div style="height:8px"></div></div>`;
+  const hd=`<div class="lb4"><b>Health</b><button class="adl" data-tab="hl">Open ›</button></div>`;
+  if(!f.rt&&!f.er)return `<section class="sc4 a-up" id="fb">${hd}<button class="emp lk5" data-a="fbo">Connect your Fitbit to see sleep, steps and calories</button></section>`;
+  if(!f.rt)return `<section class="sc4 a-up" id="fb">${hd}<div class="emp">Google signs you out every 7 days while your Google app is in testing.</div><button class="bt" data-a="fbgo" style="margin:0 0 6px">Sign in again</button></section>`;
+  const t=ds(new Date()),N=(f.n||{})[t],R=fbDay(t),sl=N?smT(N.a):((f.s||{})[t]||{}).sl?smT(f.s[t].sl):'–';
+  return `<section class="sc4 a-up" id="fb">${hd}<div class="fb2"><div><small>Sleep</small><b>${sl}</b></div><div><small>Steps</small><b>${R.st!=null?R.st.toLocaleString('en-US'):'–'}</b></div><div><small>Calories</small><b>${R.ca!=null?R.ca.toLocaleString('en-US'):'–'}</b></div></div>${f.sc!==FBS?`<div class="smn">Sign in again in Health to add heart rate and more</div>`:f.le?`<div class="smn">Couldn’t reach Fitbit just now</div>`:''}</section>`;
 }
 /* ---------- Health tab (Fitbit) ---------- */
 const FBG=480,STG={AWAKE:['Awake','aw'],RESTLESS:['Restlessness','rs'],REM:['REM','rm'],LIGHT:['Light','lt'],DEEP:['Deep','dp'],ASLEEP:['Asleep','lt']};
@@ -1171,16 +1240,17 @@ function fbWhy(N,M2){const L=[],a=N.a||1,ef=N.i?Math.round(N.a/N.i*100):null;
   if(ef!=null)L.push(ef>=85?`صحيت ${rs?rs+' مرة قصيرة و':''}كنت صاحي ${aw} دقيقة بس، نومك كان مرتاح (الكفاءة ${ef}٪).`:`نومك كان متقطع شوية: صاحي ${aw} دقيقة${rs?' وتحركت أو صحيت '+rs+' مرة':''}، والكفاءة ${ef}٪ (الكويس من 85٪ وفوق).`);
   return `<div class="hwhy" dir="rtl" lang="ar">${L.map(x=>`<p>${x}</p>`).join('')}<small>شرح عام على حسب أرقام الفيتبت، مش نصيحة طبية.</small></div>`}
 function vHealth(){const f=FB(),n=new Date(),t=ds(n),nf=v=>v.toLocaleString('en-US');
-  let h=`<div class="hhb a-up"><div><h1>Health</h1><div class="sb">Fitbit · ${DN[wd(n)]} ${n.getDate()} ${MN[n.getMonth()].slice(0,3)}</div></div></div>`;
-  if(!f.rt&&!f.er)return h+`<div class="fcard a-up"><div class="emp" style="text-align:left;padding:14px 0 10px">Connect your Fitbit to see your sleep, steps, calories, heart rate and more here.</div><button class="bt" data-a="fbo" style="margin:0 0 12px">Set up Fitbit</button></div>`;
+  let h=`<div class="top4 a-up"><span>Fitbit · ${DN[wd(n)].slice(0,3)} ${n.getDate()} ${MN[n.getMonth()].slice(0,3)}</span></div><h1 class="scr a-up">Health</h1>`;
+  if(!f.rt&&!f.er)return h+`<div class="fcard a-up"><div class="emp" style="text-align:left;padding:14px 0 10px">Connect your Fitbit to see your sleep, steps, calories, heart rate and more here.</div><button class="bt" data-a="fbo" style="margin:0 0 12px">Set up Fitbit</button></div>`+((M.sm&&M.sm.ap||[]).length?smCard():'');
   if(!f.rt)h+=`<div class="fcard a-up"><div class="emp" style="text-align:left;padding:14px 0 10px">Google signs you out every 7 days while your Google app is in testing. Sign in again to keep your data coming.</div><button class="bt" data-a="fbgo" style="margin:0 0 12px">Sign in again</button></div>`;
   else if(f.sc!==FBS)h+=`<div class="fcard a-up"><div class="emp" style="text-align:left;padding:14px 0 10px">Sign in again once so Mylio can also read your heart rate, oxygen, breathing and the rest.</div><button class="bt" data-a="fbgo" style="margin:0 0 12px">Sign in again</button></div>`;
   const s=f.s||{},T=s[t]||{},Nn=f.n||{},R=fbDay(t),hb=f.hr&&f.hr.hb?(()=>{const A=f.hr.hb;for(let i=A.length-1;i>=Math.max(0,A.length-3);i--)if(A[i]!=null)return Math.round(A[i]);return null})():null;
   let wz=0,wh=0;for(let i=0;i<7;i++){const v=(s[ds(add(n,-i))]||{}).az;if(v!=null){wz+=v;wh=1}}
   /* today */
   const st=R.st,pr=Math.min(1,(st||0)/10000),C=2*Math.PI*54,ln=Nn[t];
-  h+=`<div class="hto a-up d1"><div class="hring"><svg viewBox="0 0 128 128"><circle cx="64" cy="64" r="54"/><circle class="v" cx="64" cy="64" r="54" stroke-dasharray="${(C*pr).toFixed(1)} ${C.toFixed(1)}"/></svg><div><small>Steps</small><b>${st!=null?nf(st):'–'}</b><small>of 10,000</small></div></div><div class="hpl">`;
-  const pl=(l,v,c)=>`<div class="hp ${c}"><small>${l}</small><b>${v}</b></div>`;
+  h+=`<div class="hto a-up d1"><div class="hring"><svg viewBox="0 0 128 128"><circle cx="64" cy="64" r="54"/>${pr>0?`<circle class="v" cx="64" cy="64" r="54" stroke-dasharray="${(C*pr).toFixed(1)} ${C.toFixed(1)}"/>`:''}</svg><div><small>Steps</small><b>${st!=null?nf(st):'–'}</b><small>of 10,000</small></div></div><div class="hpl">`;
+  const HI={s1:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',s2:'<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.6-5.6 4-8.8.5 2 1.6 3.2 3 4 .3-1.6 1-3 2.2-4.5 1.6 2.2 3.8 5 3.8 9.3 0 3.6-2.6 6.2-6.5 6.2z"/>',s3:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',s4:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'};
+  const pl=(l,v,c)=>`<div class="hp ${c}"><i><svg viewBox="0 0 24 24">${HI[c]}</svg></i><div><small>${l}</small><b>${v}</b></div></div>`;
   h+=pl('Sleep',ln?smT(ln.a)+(ln.i?' · '+Math.round(ln.a/ln.i*100)+'%':''):'No data','s1')+pl('Cal burned',R.ca!=null?nf(R.ca):'No data','s2')+pl('Heart rate',hb!=null?hb+' bpm':T.rh!=null?T.rh+' bpm resting':'No data','s3')+pl('Zone minutes this week',wh?wz+' of 150':'No data','s4');
   h+=`</div></div><div class="smn" style="margin:-2px 2px 12px">Today started when you went to bed${Nn[t]?' at '+t12s(hm(Nn[t].b)):''}.${f.le?' Couldn’t reach Fitbit just now.':''}</div>`;
   /* sleep for one night */
@@ -1207,7 +1277,7 @@ function vHealth(){const f=FB(),n=new Date(),t=ds(n),nf=v=>v.toLocaleString('en-
     h+=`<button class="hdd" data-hd="${d}"><b>${i?DN[wd(dd)].slice(0,3)+', '+MN[dd.getMonth()].slice(0,3)+' '+dd.getDate():'Today, so far'}</b><span>${sm}</span>${CHV(op)}</button>`;
     if(op){const rw=(l,v)=>`<div><span>${l}</span><b>${v!=null&&v!==''?v:'No data'}</b></div>`;
       h+=`<div class="hdx">${rw('Day',t12s(hm(x.a))+' to '+(x.fin?t12s(hm(x.b)):i?'midnight':'now'))}${rw('Calories burned',x.ca!=null?nf(x.ca)+' cal':null)}${rw('Steps',x.st!=null?nf(x.st):null)}${rw('Distance',x.di!=null?x.di+' km':null)}${rw('Zone minutes',x.az!=null?x.az+' min':null)}${rw('Average heart rate',x.hb!=null?x.hb+' bpm':null)}${rw('Resting heart rate',x.rh!=null?x.rh+' bpm':null)}${rw('Sleep after',x.sl!=null?smT(x.sl):null)}${rw('Workouts',ex.map(([nm,m])=>esc(nm)+' '+m+' min').join(', '))}</div>`}}
-  return h+`</div><div style="height:120px"></div>`;
+  return h+`</div>`+((M.sm&&M.sm.ap||[]).length?smCard():'')+`<div style="height:120px"></div>`;
 }
 function fbSheet(){const f=FB();
   let h=`<div class="bk" data-a="x"><div class="sh"><h3>Fitbit</h3>`;
